@@ -84,7 +84,7 @@ Every document stores its own Firestore id as `docId` (UUID). All names and comp
 | Data integrity | ✅ all 35 `itemImg` names exist in `src/images/`; prices are integers; no orphan order items; demo orders up to 2026-05-07 |
 | Local build `npm start` / `npm run build` | ❌ fails: `Undefined dialect json specified`. Cause: Parcel isn't pinned in `package.json`, so `npx` fetches the newest Parcel, which pulls `@lezer/lr` 1.4.14 that breaks Parcel's JSON reader. ✅ Builds in 1.3 s with `@lezer/lr` pinned to 1.4.2 (tested in a scratch folder, project untouched) |
 | UI in browser (both widths) | ✅ checked by Sergey: works as expected, image spaces empty |
-| Firestore security rules | ❌ fully open: `allow read, write: if true;` on every collection. Anyone can read, change or delete all data. Views use `textContent` (not `innerHTML`), so injected text can't run as code: the risk is vandalism, not hijacking |
+| Firestore security rules | ❌ were fully open (`allow read, write: if true;`): anyone could read, change or delete all data. **Locked the same day** (plan stage 0.2): products/users/customers read-only, orders create-only, carts open; refused writes verified (403). Views use `textContent` (not `innerHTML`), so injected text can't run as code: the risk is vandalism, not hijacking |
 | Storage | 🔒 locked by Firebase until upgrade to Blaze (decided: don't upgrade; use `src/images/`) |
 
 ## Known issues
@@ -92,7 +92,7 @@ Every document stores its own Firestore id as `docId` (UUID). All names and comp
 **Broken / risky**
 1. Images depend on Firebase Storage (402). The same photos are already in `src/images/`.
 2. Slow start: ~35 sequential Storage requests before anything shows.
-3. No authentication: anyone with the public config (it ships in every page) can read and write every collection, so the admin panel's separation gives no real protection. The real protection would be Firestore security rules (+ Firebase Auth).
+3. No authentication: anyone with the public config (it ships in every page) can read and write every collection, so the admin panel's separation gives no real protection. The real protection would be Firestore security rules (+ Firebase Auth). *Since 2026-12-14 the rules block changes to products/users/customers and to existing orders; carts stay open.*
 4. Build depends on whatever Parcel is newest (not in `devDependencies`, no lockfile entry).
 5. Icons tracked in git as `Icon-*.png`, imported as `icon-*.png`: works on macOS only (case-insensitive).
 

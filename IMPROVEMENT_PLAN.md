@@ -81,11 +81,11 @@ service cloud.firestore {
 
 - [x] **0.3 Test.** Sergey: on the live site add to cart, change qty, place an order → all work. Claude: a write to `productItems` from the terminal is refused (403); collections still readable.
   - Claude part done 2026-12-14: product create, customer change, order delete, order change → all 403 PERMISSION_DENIED; reads 200; data unchanged. Sergey part done: live add to cart, qty change, order placed (order 1DH4KO85).
-- [ ] **0.4 Commit** `data-export/` + this plan + `CLAUDE.md` + `ARCHITECTURE.md` on `upgrade-2026`.
+- [x] **0.4 Commit** `data-export/` + this plan + `CLAUDE.md` + `ARCHITECTURE.md` on `upgrade-2026`.
 
 ## Stage 1: Parcel → Vite (Session A)
 
-- [ ] **1.1** Create branch `upgrade-2026`.
+- [x] **1.1** Create branch `upgrade-2026`. (Done 2026-12-14 with commit `14abc4d8`.)
 - [ ] **1.2** `package.json`: remove Parcel fields (`source`, `browserslist`), unused `process`; add `vite` (one dev dependency, current stable version, checked with `npm view vite version`); scripts `dev`, `build`, `preview`. Fix name/license fields.
 - [ ] **1.3** Add `vite.config.js`: pages `index.html` (+ `admin.html` from stage 3), `base: "./"`, build to `dist/` for now (switch to `docs/` in stage 5 so the live site isn't touched).
 - [ ] **1.4** Move `src/index.html` → `index.html`, fix paths, remove the comment before `<!DOCTYPE>`, close the popup `div`, fix title "Aviation Marketplace".
