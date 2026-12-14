@@ -86,12 +86,14 @@ service cloud.firestore {
 ## Stage 1: Parcel → Vite (Session A)
 
 - [x] **1.1** Create branch `upgrade-2026`. (Done 2026-12-14 with commit `14abc4d8`.)
-- [ ] **1.2** `package.json`: remove Parcel fields (`source`, `browserslist`), unused `process`; add `vite` (one dev dependency, current stable version, checked with `npm view vite version`); scripts `dev`, `build`, `preview`. Fix name/license fields.
-- [ ] **1.3** Add `vite.config.js`: pages `index.html` (+ `admin.html` from stage 3), `base: "./"`, build to `dist/` for now (switch to `docs/` in stage 5 so the live site isn't touched).
-- [ ] **1.4** Move `src/index.html` → `index.html`, fix paths, remove the comment before `<!DOCTYPE>`, close the popup `div`, fix title "Aviation Marketplace".
-- [ ] **1.5** Fix icon file-name case (`Icon-*.png` → `icon-*.png`, two-step `git mv` because macOS ignores case).
-- [ ] **1.6** `.gitignore`: add `dist/`; remove the stray tracked `parcel-cache` file (ask). Old `.parcel-cache/` folder → `_to_delete/` (ask).
-- [ ] **Test:** `npm install` → `npm run dev` → shop looks exactly as today (photos still missing, Firebase still used). `npm run build` + `npm run preview` → same. Live site unchanged.
+- [x] **1.2** `package.json`: remove Parcel fields (`source`, `browserslist`), unused `process`; add `vite` (one dev dependency, current stable version, checked with `npm view vite version`); scripts `dev`, `build`, `preview`. Fix name/license fields.
+- [x] **1.3** Add `vite.config.js`: pages `index.html` (+ `admin.html` from stage 3), `base: "./"`, build to `dist/` for now (switch to `docs/` in stage 5 so the live site isn't touched).
+- [x] **1.4** Move `src/index.html` → `index.html`, fix paths, remove the comment before `<!DOCTYPE>`, close the popup `div`, fix title "Aviation Marketplace".
+- [x] **1.5** Fix icon file-name case (`Icon-*.png` → `icon-*.png`, two-step `git mv` because macOS ignores case).
+- [x] **1.6** `.gitignore`: add `dist/`; remove the stray tracked `parcel-cache` file (ask). Old `.parcel-cache/` folder → `_to_delete/` (ask).
+  - Done 2026-12-14: `dist/` was already ignored; empty `parcel-cache` git-removed; `.parcel-cache/` (30 MB) and old Parcel `dist/` (72 MB) → `_to_delete/ecommerce-avia-parcel-cache`, `_to_delete/ecommerce-avia-dist-old`. Also fixed: duplicate `updateDoc` import (Vite refused to build). Vite 8.4.3; config uses `rolldownOptions` (Vite 8 name for `rollupOptions`); license field set to MIT to match `LICENSE.md`.
+- [x] **Test:** `npm install` → `npm run dev` → shop looks exactly as today (photos still missing, Firebase still used). `npm run build` + `npm run preview` → same. Live site unchanged.
+  - Done 2026-12-14: Sergey checked `npm run dev` at 375 px and desktop: same as live, only the known photo errors in the console. Claude: `npm run build` OK (≈ 300 KB JS+CSS), `npm run preview` serves all assets with relative `./assets/` paths.
 
 ## Stage 2: Local data + photos, no Firebase (Session B), fixes B1
 
@@ -121,7 +123,7 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 
 ## Stage 4: Cleanup, accessibility, docs (Session D)
 
-- [ ] **4.1** `git rm` (stays in history): `src/drafts/`, `src/data/backup.js`, `src/data/master-data.js`, the 4 empty `model-*.js` classes, the dead `deleteObjectFromArrayByDocId`, the duplicate `updateDoc` import (if still present). List shown first, ask before each.
+- [ ] **4.1** `git rm` (stays in history): `src/drafts/`, `src/data/backup.js`, `src/data/master-data.js`, the 4 empty `model-*.js` classes, the dead `deleteObjectFromArrayByDocId`. (Duplicate `updateDoc` import: already fixed in stage 1, it broke the Vite build.) List shown first, ask before each.
 - [ ] **4.2** Remove "TEST-TBS" `console.log` lines and commented-out code blocks.
 - [ ] **4.3** Accessibility: `alt` = product name on every photo; product cards reachable by keyboard (real `<button>` or `tabindex` + Enter); visible focus style; popup closable with Esc; contrast check; one `<h1>`.
 - [ ] **4.4** Mobile check of every screen (product list, card, cart, checkout, order, popup, admin) at 375 px.
@@ -150,3 +152,4 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 
 - 2026-12-14: Review, tests, `ARCHITECTURE.md` (both repos), plan agreed (D1–D6). Next: Session A, stage 0.1.
 - 2026-12-14 (later): 0.1 export saved to `data-export/2026-12-14/` (cartsData 4 lines, not 2: incl. Sergey's test). 0.2 rules published by Sergey. 0.3 terminal + live UI tests passed (order 1DH4KO85). 0.4 committed on `upgrade-2026`. Next: stage 1.1 (branch exists), 1.2.
+- 2026-12-14 (later): Stage 1 done (1.2–1.6 + test), 6 commits on `upgrade-2026` (not pushed). Vite 8.4.3. Next: Session B, stage 2.1.
