@@ -12,7 +12,6 @@ import {
     doc,
     setDoc,
     deleteDoc,
-    updateDoc,
     // serverTimestamp,
     // query,
     // orderBy,
