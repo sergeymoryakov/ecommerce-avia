@@ -1,0 +1,468 @@
+{
+  "documents": [
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/ordersData/45006e48-b179-4eb7-87cb-113b1058d6e4",
+      "fields": {
+        "paymentMethod": {
+          "stringValue": "card"
+        },
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "priceHandling": {
+          "doubleValue": 10.53
+        },
+        "orderDate": {
+          "integerValue": "1698501526409"
+        },
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "docId": {
+          "stringValue": "45006e48-b179-4eb7-87cb-113b1058d6e4"
+        },
+        "orderCurrency": {
+          "stringValue": "$"
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "custId": {
+          "stringValue": "c001"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "orderId": {
+          "stringValue": "RSB172SH"
+        },
+        "paymentDate": {
+          "integerValue": "1698501526409"
+        },
+        "priceTotal": {
+          "doubleValue": 361.53
+        },
+        "priceItems": {
+          "integerValue": "351"
+        }
+      },
+      "createTime": "2023-10-28T13:58:47.192028Z",
+      "updateTime": "2023-10-28T13:58:47.192028Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/ordersData/4a6c39b6-08bd-48a0-9460-f518eb305987",
+      "fields": {
+        "orderDate": {
+          "integerValue": "1721585107222"
+        },
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "docId": {
+          "stringValue": "4a6c39b6-08bd-48a0-9460-f518eb305987"
+        },
+        "orderId": {
+          "stringValue": "QMBYYXIH"
+        },
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "paymentDate": {
+          "integerValue": "1721585107222"
+        },
+        "priceItems": {
+          "integerValue": "1646519740"
+        },
+        "priceTotal": {
+          "doubleValue": 1695915332.2
+        },
+        "orderCurrency": {
+          "stringValue": "$"
+        },
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "custId": {
+          "stringValue": "c001"
+        },
+        "priceHandling": {
+          "doubleValue": 49395592.2
+        },
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "paymentMethod": {
+          "stringValue": "card"
+        }
+      },
+      "createTime": "2024-07-21T18:05:07.167921Z",
+      "updateTime": "2024-07-21T18:05:07.167921Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/ordersData/5078b634-4d9b-4b81-9c16-39ec4cc1ec95",
+      "fields": {
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "paymentMethod": {
+          "stringValue": "wire"
+        },
+        "docId": {
+          "stringValue": "5078b634-4d9b-4b81-9c16-39ec4cc1ec95"
+        },
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "orderDate": {
+          "integerValue": "1711599370901"
+        },
+        "orderId": {
+          "stringValue": "OT8Z7DIP"
+        },
+        "priceHandling": {
+          "integerValue": "474228"
+        },
+        "orderCurrency": {
+          "stringValue": "$"
+        },
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "paymentDate": {
+          "integerValue": "1711599370901"
+        },
+        "priceTotal": {
+          "integerValue": "16281828"
+        },
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "priceItems": {
+          "integerValue": "15807600"
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "custId": {
+          "stringValue": "c001"
+        }
+      },
+      "createTime": "2024-03-28T04:16:11.088399Z",
+      "updateTime": "2024-03-28T04:16:11.088399Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/ordersData/7a1276d9-b8e1-40b5-b119-e8488aadd46a",
+      "fields": {
+        "custId": {
+          "stringValue": "c001"
+        },
+        "paymentDate": {
+          "integerValue": "1754434382928"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "docId": {
+          "stringValue": "7a1276d9-b8e1-40b5-b119-e8488aadd46a"
+        },
+        "orderDate": {
+          "integerValue": "1754434382928"
+        },
+        "orderCurrency": {
+          "stringValue": "$"
+        },
+        "priceTotal": {
+          "integerValue": "274495000"
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "orderId": {
+          "stringValue": "D64CC1YA"
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "priceItems": {
+          "integerValue": "266500000"
+        },
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "paymentMethod": {
+          "stringValue": "card"
+        },
+        "priceHandling": {
+          "integerValue": "7995000"
+        },
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        }
+      },
+      "createTime": "2025-08-05T22:53:02.103780Z",
+      "updateTime": "2025-08-05T22:53:02.103780Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/ordersData/a4fd1052-b6b8-4da9-a48b-8a19952d8018",
+      "fields": {
+        "priceHandling": {
+          "integerValue": "474228"
+        },
+        "paymentMethod": {
+          "stringValue": "wire"
+        },
+        "docId": {
+          "stringValue": "a4fd1052-b6b8-4da9-a48b-8a19952d8018"
+        },
+        "orderCurrency": {
+          "stringValue": "$"
+        },
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "custId": {
+          "stringValue": "c001"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "paymentDate": {
+          "integerValue": "1711599369904"
+        },
+        "orderId": {
+          "stringValue": "G409XVFR"
+        },
+        "priceItems": {
+          "integerValue": "15807600"
+        },
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "priceTotal": {
+          "integerValue": "16281828"
+        },
+        "orderDate": {
+          "integerValue": "1711599369904"
+        }
+      },
+      "createTime": "2024-03-28T04:16:10.108623Z",
+      "updateTime": "2024-03-28T04:16:10.108623Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/ordersData/b77caa74-40f5-4025-9102-f89ed2a7803c",
+      "fields": {
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "orderCurrency": {
+          "stringValue": "$"
+        },
+        "priceHandling": {
+          "doubleValue": 9606892.2
+        },
+        "paymentDate": {
+          "integerValue": "1697357108359"
+        },
+        "paymentMethod": {
+          "stringValue": "wire"
+        },
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "orderId": {
+          "stringValue": "XIBRSD0J"
+        },
+        "orderDate": {
+          "integerValue": "1697357108359"
+        },
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "priceTotal": {
+          "doubleValue": 329836632.2
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "priceItems": {
+          "integerValue": "320229740"
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "custId": {
+          "stringValue": "c001"
+        },
+        "docId": {
+          "stringValue": "b77caa74-40f5-4025-9102-f89ed2a7803c"
+        },
+        "userId": {
+          "stringValue": "1001"
+        }
+      },
+      "createTime": "2023-10-15T08:05:08.686752Z",
+      "updateTime": "2023-10-15T08:05:08.686752Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/ordersData/d7dcb88b-539e-4655-a8fa-ae0d17ee7ff5",
+      "fields": {
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "priceItems": {
+          "integerValue": "39870"
+        },
+        "orderDate": {
+          "integerValue": "1778139094004"
+        },
+        "priceTotal": {
+          "doubleValue": 41066.1
+        },
+        "paymentDate": {
+          "integerValue": "1778139094004"
+        },
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "orderId": {
+          "stringValue": "3L0Q76E5"
+        },
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "docId": {
+          "stringValue": "d7dcb88b-539e-4655-a8fa-ae0d17ee7ff5"
+        },
+        "priceHandling": {
+          "doubleValue": 1196.1
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "paymentMethod": {
+          "stringValue": "card"
+        },
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "custId": {
+          "stringValue": "c001"
+        },
+        "orderCurrency": {
+          "stringValue": "$"
+        }
+      },
+      "createTime": "2026-05-07T07:31:34.034619Z",
+      "updateTime": "2026-05-07T07:31:34.034619Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/ordersData/ec4045ad-5b1f-4522-babc-81ca1526bc1b",
+      "fields": {
+        "paymentDate": {
+          "integerValue": "1696918689826"
+        },
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "orderId": {
+          "stringValue": "ENPDMS2Y"
+        },
+        "orderCurrency": {
+          "stringValue": "$"
+        },
+        "paymentMethod": {
+          "stringValue": "card"
+        },
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "priceHandling": {
+          "doubleValue": 11250668.4
+        },
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "orderDate": {
+          "integerValue": "1696918689826"
+        },
+        "custId": {
+          "stringValue": "c001"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "priceTotal": {
+          "doubleValue": 386272948.4
+        },
+        "priceItems": {
+          "integerValue": "375022280"
+        },
+        "docId": {
+          "stringValue": "ec4045ad-5b1f-4522-babc-81ca1526bc1b"
+        }
+      },
+      "createTime": "2023-10-10T06:18:12.044567Z",
+      "updateTime": "2023-10-10T06:18:12.044567Z"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "documents": [
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/cartsData/9f7be4ef-f8ca-449d-80ec-93c2fde16250",
+      "fields": {
+        "userId": {
+          "stringValue": "1001"
+        },
+        "qty": {
+          "integerValue": "12"
+        },
+        "docId": {
+          "stringValue": "9f7be4ef-f8ca-449d-80ec-93c2fde16250"
+        },
+        "itemId": {
+          "stringValue": "c65bb5d6-21c8-4acb-95a0-0f7dcfb5e5e5"
+        }
+      },
+      "createTime": "2026-05-07T07:31:46.984454Z",
+      "updateTime": "2026-05-07T07:32:46.677297Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/cartsData/abc8dddd-4b07-46db-a589-250df51953f0",
+      "fields": {
+        "userId": {
+          "stringValue": "1001"
+        },
+        "docId": {
+          "stringValue": "abc8dddd-4b07-46db-a589-250df51953f0"
+        },
+        "itemId": {
+          "stringValue": "0597a6cb-471f-4894-bc87-49a2626c0efd"
+        },
+        "qty": {
+          "integerValue": "1"
+        }
+      },
+      "createTime": "2026-12-14T19:04:04.475702Z",
+      "updateTime": "2026-12-14T19:04:04.475702Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/cartsData/b86dad32-e69b-477b-a214-a86ddf38f853",
+      "fields": {
+        "docId": {
+          "stringValue": "b86dad32-e69b-477b-a214-a86ddf38f853"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "qty": {
+          "integerValue": "1"
+        },
+        "itemId": {
+          "stringValue": "0333afc6-cc1b-4d5f-80b4-e7a2e43e3fe5"
+        }
+      },
+      "createTime": "2026-12-14T19:03:45.487053Z",
+      "updateTime": "2026-12-14T19:03:45.487053Z"
+    },
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/cartsData/dee7073e-39e0-4367-8aef-5951e6b0bd83",
+      "fields": {
+        "itemId": {
+          "stringValue": "1d50f558-7df3-4f6d-9a09-724a2839a0da"
+        },
+        "qty": {
+          "integerValue": "2"
+        },
+        "docId": {
+          "stringValue": "dee7073e-39e0-4367-8aef-5951e6b0bd83"
+        },
+        "userId": {
+          "stringValue": "1002"
+        }
+      },
+      "createTime": "2023-09-25T11:25:15.809796Z",
+      "updateTime": "2023-09-25T20:01:24.321580Z"
+    }
+  ]
+}

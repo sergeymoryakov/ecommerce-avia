@@ -1,0 +1,44 @@
+{
+  "documents": [
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/usersData/eff81b76-d962-4f8f-99f6-abb605762c2e",
+      "fields": {
+        "transId": {
+          "stringValue": "jkjur-tewvn-00001"
+        },
+        "custId": {
+          "stringValue": "c001"
+        },
+        "userPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "docId": {
+          "stringValue": "eff81b76-d962-4f8f-99f6-abb605762c2e"
+        },
+        "transDate": {
+          "stringValue": "20230815"
+        },
+        "userAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "userId": {
+          "stringValue": "1001"
+        },
+        "userEmail": {
+          "stringValue": "matt.y@aerosupplyplus.aero"
+        },
+        "userName": {
+          "stringValue": "Mattew Yampolski"
+        },
+        "userAdmin": {
+          "booleanValue": true
+        },
+        "userActive": {
+          "booleanValue": true
+        }
+      },
+      "createTime": "2023-09-18T09:22:10.753722Z",
+      "updateTime": "2023-09-18T09:22:10.753722Z"
+    }
+  ]
+}

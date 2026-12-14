@@ -1,0 +1,65 @@
+{
+  "documents": [
+    {
+      "name": "projects/ecommerce-c2b5f/databases/(default)/documents/customersData/5480d75f-2b41-486f-bace-b55dcfd4c15d",
+      "fields": {
+        "custBillToAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "custLegalName": {
+          "stringValue": "AeroSupplyPlus LLC"
+        },
+        "custKycChecked": {
+          "stringValue": "true"
+        },
+        "docId": {
+          "stringValue": "5480d75f-2b41-486f-bace-b55dcfd4c15d"
+        },
+        "custAddress": {
+          "stringValue": "2023, Cactus Road, Springdale, FL, 33761 USA"
+        },
+        "transId": {
+          "stringValue": "jkjur-tewvn-00002"
+        },
+        "custId": {
+          "stringValue": "c001"
+        },
+        "custPhone": {
+          "stringValue": "+1 898 9289289"
+        },
+        "custHandlingFee": {
+          "integerValue": "3"
+        },
+        "custOrders": {
+          "stringValue": ""
+        },
+        "paymentMethod": {
+          "stringValue": "card"
+        },
+        "custEmail": {
+          "stringValue": "supply@aerosupplyplus.aero"
+        },
+        "paymentTerms": {
+          "stringValue": "wire,card,net30"
+        },
+        "custCode": {
+          "stringValue": "aespl"
+        },
+        "custKycDate": {
+          "stringValue": "20230812"
+        },
+        "custContactId": {
+          "stringValue": "1001"
+        },
+        "transDate": {
+          "stringValue": "20230812"
+        },
+        "active": {
+          "stringValue": "true"
+        }
+      },
+      "createTime": "2023-09-23T10:47:55.473120Z",
+      "updateTime": "2023-10-05T09:03:11.890625Z"
+    }
+  ]
+}
