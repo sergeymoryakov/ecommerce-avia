@@ -2,15 +2,14 @@ import { ViewProducts } from "./view-products.js";
 import { ViewCart } from "./view-cart.js";
 import { ViewOrders } from "./view-orders.js";
 import { ViewPopup } from "./view-popup.js";
-import { ModelFirebase } from "../common/model-firebase.js";
+import * as store from "../common/store.js";
+import { getImageUrl } from "../common/images.js";
 import { ModelProducts } from "./model-products.js";
 import { ModelCart } from "./model-cart.js";
 import { ModelOrders } from "./model-orders.js";
 import { ModelUser } from "./model-user.js";
 
-// Get DB collection names (dbCollectionNames) from constants.js
 import {
-    dbCollectionNames,
     paymentMethods,
     welcomeDisclaimer,
     errorInsufficientPermission,
@@ -76,16 +75,12 @@ cartSummaryNoTotal.innerHTML = "";
 const ordersHistorySummary = document.createElement("div");
 ordersHistorySummary.innerHTML = "";
 
-// Init cross-ref Map: image - url
-const imageLinksMap = new Map();
-
 export class Controller {
     constructor() {
         this.viewProducts = new ViewProducts(this);
         this.viewCart = new ViewCart(this);
         this.viewOrders = new ViewOrders(this);
         this.viewPopup = new ViewPopup();
-        this.modelFirebase = new ModelFirebase();
         this.modelProducts = new ModelProducts();
         this.modelCart = new ModelCart(this);
         this.modelOrders = new ModelOrders();
@@ -98,42 +93,20 @@ export class Controller {
         this.popupContentNode = document.getElementById("popupContent");
     }
 
-    initializeAppMain = async () => {
+    initializeAppMain = () => {
         // TEST AND TBS - REMOVE IN PRODUCTION
         console.log("HELLO! INIT CARRIED OUT SUCCESFULLY");
         this.viewProducts.checkModuleLinkage();
         this.viewCart.checkModuleLinkage();
         this.viewOrders.checkModuleLinkage();
         this.viewPopup.checkModuleLinkage();
-        this.modelFirebase.checkModuleLinkage();
         this.modelProducts.checkModuleLinkage();
         this.modelCart.checkModuleLinkage();
         this.modelOrders.checkModuleLinkage();
         this.modelUser.checkModuleLinkage();
 
-        // Get data from database (Firebase) and keep in local dataBase{}
-        await this.getUpdateLocalDataBase();
-
-        this.renderSpinner();
-
-        // Create Image Links Map:
-        // console.log("Action: Create Image Links Map imageLinksMap{}:");
-
-        for (const docName of dataBase.productItems) {
-            const imageURL = await this.modelFirebase
-                .getLinkToImage(docName.itemImg)
-                .then((url) => {
-                    // console.log("The download URL is: ", url);
-                    return url;
-                })
-                .catch((error) => {
-                    console.log("Error getting download URL: ", error);
-                });
-            // FOR TEST AND TBS - REMOVE IN PROD:
-            // console.log("imageURL: ", imageURL);
-
-            imageLinksMap.set(docName.itemImg, imageURL);
-        }
+        // Load data (JSON defaults + this browser's changes) into local dataBase{}
+        this.getUpdateLocalDataBase();
 
         // RUN DISCLAIMER FIRST
         this.activatePopupWelcomeDisclaimer();
@@ -191,23 +164,9 @@ export class Controller {
         this.containerLeftNode.appendChild(spinner);
     };
 
-    // TO-DO: check where it is used?
-    askForImageUrlFromStorage = async (imageName) => {
-        const imageURL = await this.modelFirebase
-            .getLinkToImage(imageName)
-            .then((url) => {
-                // console.log("The download URL is: ", url);
-                return url;
-            })
-            .catch((error) => {
-                console.log("Error getting download URL: ", error);
-            });
-        console.log("imageURL: ", imageURL);
-    };
-
     // Generate unique ID
     handleNewIdGeneration = () => {
-        return this.modelFirebase.generateUniqueId();
+        return store.createId();
     };
 
     // Clear container
@@ -219,21 +178,17 @@ export class Controller {
         this.containerRightNode.innerHTML = "";
     };
 
-    // Get or Update data from Firebase and keep in local dataBase{}.
-    getUpdateLocalDataBase = async () => {
-        console.log(
-            "Get or Update data from Firebase and keep in local dataBase{}."
-        );
-
-        for (const collectionName of dbCollectionNames) {
-            dataBase[collectionName] = await this.modelFirebase.get(
-                collectionName
-            );
-            console.log(
-                `[*** dataBase.${collectionName} ***] :`,
-                dataBase[collectionName]
-            );
-        }
+    // Get or Update data from store.js and keep in local dataBase{}.
+    // (Same shape as the old Firestore collections, so the rest of the code is unchanged.)
+    getUpdateLocalDataBase = () => {
+        dataBase = {
+            productItems: store.getProducts(),
+            usersData: [store.getUser()],
+            customersData: [store.getCustomer()],
+            cartsData: store.getCart(),
+            ordersData: store.getOrders(),
+            orderItemsData: store.getOrderItems(),
+        };
     };
 
     deleteObjectFromArrayByDocId = (arrayData, docId) => {
@@ -278,9 +233,9 @@ export class Controller {
         sessionIdCartItems = [];
     };
 
-    // Revert back from map an image URL by image name
+    // Get the photo URL by image file name (see images.js)
     getUrlByNameLocal = (imageName) => {
-        return imageLinksMap.get(imageName);
+        return getImageUrl(imageName);
     };
 
     // Set "sessionIdCartItems" by sesstion's userId (sessionIdNumber):
@@ -669,95 +624,58 @@ export class Controller {
     };
 
     // Handle Order Placement
-    handleOrderPlacement = async () => {
-        // TEST-TBS REMOVE IN PROD
-        console.log("Received command to PLACE ORDER (HANDLER CONNECTED).");
-
-        if (sessionIdCartPrice.priceTotal === 0) {
+    handleOrderPlacement = () => {
+        if (sessionIdCartItems.length === 0 || !sessionIdCartPrice.priceTotal) {
             this.activatePopupMessage(errorEmptyCart);
             return;
         }
 
-        // 1.A. Prepare newOrderDetails to pass to Firestore
-        const newOrderDetails = JSON.parse(
-            JSON.stringify(
-                this.modelFirebase.setNewOrderDetails(
-                    sessionIdCartDetails,
-                    sessionIdCartPrice
-                )
-            )
+        // 1. Order header + order lines (cart lines tagged with the order number)
+        const newOrderDetails = this.buildNewOrderDetails(
+            sessionIdCartDetails,
+            sessionIdCartPrice
         );
+        const newOrderId = newOrderDetails.orderId;
+        const newOrderItems = sessionIdCartItems.map((cartLine) => ({
+            ...cartLine,
+            orderId: newOrderId,
+        }));
 
-        // TEST-TBS REMOVE IN PROD
-        console.log("[*** newOrderDetails ***] set: ", newOrderDetails);
-
-        // 1.B. Pass newOrderDetails to Firestore
-        try {
-            this.handleAddDocToFirestore("ordersData", newOrderDetails);
-        } catch (error) {
-            console.error("Error adding newOrderDetails to Firestore: ", error);
-        }
-
-        // 1.C. Push newOrderDetails to dataBase.ordersData
-        // dataBase.ordersData.push(newOrderDetails);
-
-        // 2.A. Prepare newOrderItems to pass to Firestore
-        const newOrderItems = JSON.parse(JSON.stringify(sessionIdCartItems));
-        const newOrderId = JSON.parse(JSON.stringify(newOrderDetails.orderId));
-
-        // TEST-TBS REMOVE IN PROD
-        console.log("[*** newOrderItems ***] set: ", newOrderItems);
-        for (const productItem in newOrderItems) {
-            newOrderItems[productItem].orderId = newOrderId;
-
-            console.log(
-                "[*** productItem ***] set: ",
-                newOrderItems[productItem]
-            );
-            // 2.B. Pass productItem to Firestore
-            try {
-                this.handleAddDocToFirestore(
-                    "orderItemsData",
-                    newOrderItems[productItem]
-                );
-            } catch (error) {
-                console.error("Error adding productItem to Firestore: ", error);
-            }
-
-            // 2.C. Push productItem to dataBase.orderItemsData
-            // dataBase.orderItemsData.push(newOrderItems[productItem]);
-        }
-
-        // 3.A. Clear sessionIdCartItems from Firestore
-        for (const cartItem in sessionIdCartItems) {
-            console.log(
-                "[*** sessionIdCartItems[cartItem].docId ***] to delete from cartsData: ",
-                sessionIdCartItems[cartItem].docId
-            );
-            try {
-                this.handleDeleteDocFromFirestore(
-                    "cartsData",
-                    sessionIdCartItems[cartItem].docId
-                );
-            } catch (error) {
-                console.error(
-                    "Error deleting sessionIdCartItems from Firestore: ",
-                    error
-                );
-            }
-        }
-
-        // 3.B. Reset sessionIdCartItems
+        // 2. Save the order, empty the cart (store.js → this browser)
+        store.addOrder(newOrderDetails, newOrderItems);
+        store.saveCart([]);
         this.resetSessionIdCartItems();
+        this.callToUpdateCartPriceVariable();
 
-        console.log("UPDATE LOCAL DATABASE VARIABLES HERE");
-        try {
-            await this.getUpdateLocalDataBase();
-        } catch (error) {
-            console.error("Error updating local variables: ", error);
-        }
+        // 3. Reload local data so order history includes the new order
+        this.getUpdateLocalDataBase();
+        sessionIdOrders = this.getOrdersByUserID(sessionIdNumber);
 
         this.handleDisplayOrder(newOrderId);
+    };
+
+    // New order header record (fields as in the old Firestore "ordersData")
+    buildNewOrderDetails = (cartDetails, cartPrice) => {
+        const timestamp = Date.now();
+        return {
+            orderId: store.createOrderNumber(8),
+            orderDate: timestamp,
+            userId: cartDetails.userId,
+            userName: cartDetails.userName,
+            userEmail: cartDetails.userEmail,
+            userPhone: cartDetails.userPhone,
+            custId: cartDetails.custId,
+            custLegalName: cartDetails.custLegalName,
+            custBillToAddress: cartDetails.custBillToAddress,
+            custHandlingFee: cartDetails.custHandlingFee,
+            paymentMethod: cartDetails.paymentMethod,
+            priceItems: cartPrice.priceItems,
+            priceHandling: cartPrice.priceHandling,
+            priceTotal: cartPrice.priceTotal,
+            orderCurrency: "$",
+            paymentDate: timestamp,
+            docId: store.createId(),
+        };
     };
 
     // "Proceed to checkout" button at right panel
@@ -872,17 +790,8 @@ export class Controller {
             userId: userId,
         };
 
-        console.log(
-            "MODEL: try to add to database.cartsData a [*** newProductToCart *** ]: ",
-            newProductToCart
-        );
-        this.handleAddDocToFirestore("cartsData", newProductToCart);
-
         sessionIdCartItems.push(newProductToCart);
-        console.log(
-            "Updated [*** sessionIdCartItems ***]: ",
-            sessionIdCartItems
-        );
+        store.saveCart(sessionIdCartItems);
     };
 
     updateProduct = (filteredsessionIdCartItems, productToUpdate, adder) => {
@@ -892,19 +801,15 @@ export class Controller {
         // Add product back to array
         filteredsessionIdCartItems.push(productToUpdate);
 
-        // Update Firestore
-        this.handleUpdateDocInFirestore("cartsData", productToUpdate);
-
-        // Update global variable
+        // Update global variable and save
         sessionIdCartItems = filteredsessionIdCartItems;
+        store.saveCart(sessionIdCartItems);
     };
 
     deleteProduct = (filteredsessionIdCartItems, productToUpdate) => {
-        // Delete product from Firestore
-        this.handleDeleteDocFromFirestore("cartsData", productToUpdate.docId);
-
-        // Update global variable
+        // Update global variable (product line already filtered out) and save
         sessionIdCartItems = filteredsessionIdCartItems;
+        store.saveCart(sessionIdCartItems);
     };
 
     updateCartDOM = (itemId, productToUpdate) => {
@@ -1171,33 +1076,5 @@ export class Controller {
             "click",
             this.handleButtonsClickPupup
         );
-    };
-
-    // DATABASE SUPPORT FUNCTIONS
-    handleAddDocToFirestore = (collectionName, documentObject) => {
-        console.log(
-            "Controller: got a requst to add [object]: ",
-            documentObject
-        );
-        console.log("to [collction]: ", collectionName);
-        this.modelFirebase.addDocToFirestore(collectionName, documentObject);
-    };
-
-    handleUpdateDocInFirestore = (collectionName, documentObject) => {
-        console.log(
-            "Controller: got a requst update [object]: ",
-            documentObject
-        );
-        console.log("in [collction]: ", collectionName);
-        this.modelFirebase.updateDocInFirestore(collectionName, documentObject);
-    };
-
-    handleDeleteDocFromFirestore = (collectionName, documentId) => {
-        console.log(
-            "Controller: got a requst to delete [object]: ",
-            documentId
-        );
-        console.log("from [collection]: ", collectionName);
-        this.modelFirebase.deleteDocFromFirestore(collectionName, documentId);
     };
 }
