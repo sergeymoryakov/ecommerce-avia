@@ -1,0 +1,20 @@
+{
+    "custId": "c001",
+    "custLegalName": "AeroSupplyPlus LLC",
+    "active": "true",
+    "custAddress": "2023, Cactus Road, Springdale, FL, 33761 USA",
+    "custBillToAddress": "2023, Cactus Road, Springdale, FL, 33761 USA",
+    "custCode": "aespl",
+    "custContactId": "1001",
+    "custEmail": "supply@aerosupplyplus.aero",
+    "custHandlingFee": 3,
+    "custKycChecked": "true",
+    "custKycDate": "20230812",
+    "custOrders": "",
+    "custPhone": "+1 898 9289289",
+    "docId": "5480d75f-2b41-486f-bace-b55dcfd4c15d",
+    "paymentMethod": "card",
+    "paymentTerms": "wire,card,net30",
+    "transDate": "20230812",
+    "transId": "jkjur-tewvn-00002"
+}
