@@ -97,13 +97,14 @@ service cloud.firestore {
 
 ## Stage 2: Local data + photos, no Firebase (Session B), fixes B1
 
-- [ ] **2.1** Create `src/data/products.json` (35), `user.json`, `customer.json` from the export, keeping field names (`itemPrice` as number, etc.).
-- [ ] **2.2** Create `src/js/common/images.js`: `import.meta.glob("../../images/*.jpeg", { eager: true, import: "default" })` → map file name → URL. Missing name → a neutral placeholder.
-- [ ] **2.3** Create `src/js/common/store.js` (the data layer) with small functions: `getProducts()`, `getUser()`, `getCustomer()`, `getCart()` / `saveCart()`, `getOrders()` / `addOrder()`, `resetDemoData()`. Storage keys start with `avia.` Products = admin override from `localStorage` if present, else `products.json`.
-- [ ] **2.4** Controller: replace every `modelFirebase` call with `store` calls; remove the image-URL loop and the Storage code; order number and ids from `crypto.randomUUID()` (built into browsers, replaces `uuid`).
-- [ ] **2.5** Remove `firebase` and `uuid` from `package.json`; delete `model-firebase.js` from the shop (kept in git history and in the export for phase 2).
-- [ ] **2.6** Update the welcome popup text (no Firestore; cart/orders are kept in your browser; "Reset demo" link).
-- [ ] **Tests:**
+- [x] **2.1** Create `src/data/products.json` (35), `user.json`, `customer.json` from the export, keeping field names (`itemPrice` as number, etc.).
+- [x] **2.2** Create `src/js/common/images.js`: `import.meta.glob("../../images/*.jpeg", { eager: true, import: "default" })` → map file name → URL. Missing name → a neutral placeholder.
+- [x] **2.3** Create `src/js/common/store.js` (the data layer) with small functions: `getProducts()`, `getUser()`, `getCustomer()`, `getCart()` / `saveCart()`, `getOrders()` / `addOrder()`, `resetDemoData()`. Storage keys start with `avia.` Products = admin override from `localStorage` if present, else `products.json`.
+- [x] **2.4** Controller: replace every `modelFirebase` call with `store` calls; remove the image-URL loop and the Storage code; order number and ids from `crypto.randomUUID()` (built into browsers, replaces `uuid`).
+- [x] **2.5** Remove `firebase` and `uuid` from `package.json`; delete `model-firebase.js` from the shop (kept in git history and in the export for phase 2).
+- [x] **2.6** Update the welcome popup text (no Firestore; cart/orders are kept in your browser; "Reset demo" link).
+  - Done 2026-12-15 (Session B). Differences from the plan: also `orders.json` + `order-items.json` (Sergey: old demo orders as starting history, cart starts empty); order `OT8Z7DIP` left out (no order lines in the export; `1DH4KO85` was never in the export). JSON fields put in a fixed readable order. `store.js` also has `getOrderItems()`, `createId()`, `createOrderNumber()`. Firebase settings + collection names removed from `constants.js`. Fixed on the way: order history now refreshes right after an order. "Reset demo data" = a button in the welcome popup (with confirm). `renderSpinner()` / spinner CSS now unused → stage 4. Built JS 291 KB → 81 KB; `npm audit`: 0 vulnerabilities. Page still loads the Open Sans font from Google Fonts (not Firebase; self-hosting optional in stage 4).
+- [x] **Tests:** (2026-12-15: Sergey ran all in dev: photos back, totals match $1685 / $50.55 / $1735.55, all works. Claude: build + preview serve page, JS and all photos; built site 1.2 MB.)
   - Fresh start (DevTools → Application → clear storage): 35 products **with photos**, sorted by name; first view < 1 s.
   - DevTools → Network: **no** requests to `googleapis.com`.
   - Known values: add product A (price P₁) ×2 and B (P₂) ×1 → items = 2·P₁ + P₂; handling = 3 % of items; total = items + handling. Claude prepares the exact numbers from `products.json` before the test.
@@ -124,7 +125,7 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 ## Stage 4: Cleanup, accessibility, docs (Session D)
 
 - [ ] **4.1** `git rm` (stays in history): `src/drafts/`, `src/data/backup.js`, `src/data/master-data.js`, the 4 empty `model-*.js` classes, the dead `deleteObjectFromArrayByDocId`. (Duplicate `updateDoc` import: already fixed in stage 1, it broke the Vite build.) List shown first, ask before each.
-- [ ] **4.2** Remove "TEST-TBS" `console.log` lines and commented-out code blocks.
+- [ ] **4.2** Remove "TEST-TBS" `console.log` lines and commented-out code blocks; unused spinner (`renderSpinner`, `createSpinner`, `spinner.css`); `integerNames` in `constants.js` if unused.
 - [ ] **4.3** Accessibility: `alt` = product name on every photo; product cards reachable by keyboard (real `<button>` or `tabindex` + Enter); visible focus style; popup closable with Esc; contrast check; one `<h1>`.
 - [ ] **4.4** Mobile check of every screen (product list, card, cart, checkout, order, popup, admin) at 375 px.
 - [ ] **4.5** Docs: rewrite `README.md` (what, how to run, live link, "learning project" note, screenshot); one license (MIT or ISC: Sergey decides); update `ARCHITECTURE.md` and `CLAUDE.md` to the new structure.
@@ -152,4 +153,5 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 
 - 2026-12-14: Review, tests, `ARCHITECTURE.md` (both repos), plan agreed (D1–D6). Next: Session A, stage 0.1.
 - 2026-12-14 (later): 0.1 export saved to `data-export/2026-12-14/` (cartsData 4 lines, not 2: incl. Sergey's test). 0.2 rules published by Sergey. 0.3 terminal + live UI tests passed (order 1DH4KO85). 0.4 committed on `upgrade-2026`. Next: stage 1.1 (branch exists), 1.2.
-- 2026-12-14 (later): Stage 1 done (1.2–1.6 + test), 6 commits on `upgrade-2026` (not pushed). Vite 8.4.3. Next: Session B, stage 2.1.
+- 2026-12-14 (later): Stage 1 done (1.2–1.6 + test), 6 commits on `upgrade-2026` (branch pushed to GitHub as backup after the session). Vite 8.4.3. Next: Session B, stage 2.1.
+- 2026-12-15: Stage 2 done (2.1–2.6 + tests): shop runs without Firebase, photos back (B1 fixed locally), 7 demo orders as starting history, Reset demo data button. Next: Session C, stage 3 (merge admin).
