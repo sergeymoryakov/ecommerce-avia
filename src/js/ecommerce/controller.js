@@ -842,7 +842,10 @@ export class Controller {
         // Clear Popup Content
         // console.log("Got comand to ACTIVATE WELCOME DISCLAIMER");
         this.popupContentNode.innerHTML = "";
-        const newContent = this.viewPopup.createPopupMessage(welcomeDisclaimer);
+        const newContent = this.viewPopup.createPopupMessage(
+            welcomeDisclaimer,
+            true
+        );
         this.popupContentNode.appendChild(newContent);
         this.togglePopup();
     };
@@ -1038,6 +1041,17 @@ export class Controller {
         if (target.id === "agreeBtn") {
             // console.log("clicked element with class: ", target.classList);
             this.togglePopup();
+        }
+
+        // "Reset demo data" button in the welcome popup
+        if (target.id === "resetDemoBtn") {
+            const confirmed = window.confirm(
+                "Reset demo data? Your cart and the orders you placed in this browser will be removed."
+            );
+            if (confirmed) {
+                store.resetDemoData();
+                window.location.reload();
+            }
         }
 
         // Update Address Button

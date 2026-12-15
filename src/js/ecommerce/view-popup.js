@@ -4,7 +4,8 @@ export class ViewPopup {
         console.log("HELLO, ViewPopup is connected!");
     };
 
-    createPopupMessage = (messageArray) => {
+    // showResetButton: true only for the welcome popup ("Reset demo data")
+    createPopupMessage = (messageArray, showResetButton = false) => {
         // Create main wrapper div
         const messageWrapper = document.createElement("div");
         messageWrapper.classList.add("popup-welcome-wrapper");
@@ -25,6 +26,14 @@ export class ViewPopup {
         agreeButton.innerText = "I Agree";
 
         messageWrapper.appendChild(agreeButton);
+
+        if (showResetButton) {
+            const resetButton = document.createElement("button");
+            resetButton.classList.add("update-btn");
+            resetButton.setAttribute("id", "resetDemoBtn");
+            resetButton.innerText = "Reset demo data";
+            messageWrapper.appendChild(resetButton);
+        }
 
         return messageWrapper;
     };
