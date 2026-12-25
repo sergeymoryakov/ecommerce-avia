@@ -115,8 +115,10 @@ service cloud.firestore {
 
 Done slowly with explanation: compare the two repos file by file first (Claude shows what's identical, what differs, what moves where).
 
-- [ ] **3.1** Copy admin JS into `src/js/admin/`, its page into `admin.html`, CSS into `src/css/admin.css` (the shop already has an older `admin.css`: compare first). Commit: `Copy admin panel from ecommerce-admin`.
-- [ ] **3.2** Switch the admin to `store.js`: table of products (and the user/customer record). Clone, edit, delete (**with confirmation**). Numbers stay numbers (input type `number` for price/qty). Commit.
+- [x] **3.1** Copy admin JS into `src/js/admin/`, its page into `admin.html`, CSS into `src/css/admin.css` (the shop already has an older `admin.css`: compare first). Commit: `Copy admin panel from ecommerce-admin`.
+- [x] **3.2** Switch the admin to `store.js`: table of products (and the user/customer record). Clone, edit, delete (**with confirmation**). Numbers stay numbers (input type `number` for price/qty). Commit.
+  - Done 2026-12-25 (Session C). Differences from the plan: only **products** are editable (one user + one customer record: clone/delete make no sense there). `admin.css`, photos and favicon were identical, so only the page + 3 JS files were copied. The Firestore-only buttons went already here (their code is gone). Shop made safe for deleted products: cart line skipped, old orders show "Product no longer available". Claude's browser tests passed (dev + build); Sergey's test still open.
+  - Decided for 3.3: the admin Reset restores **products only** (cart and orders stay).
 - [ ] **3.3** New buttons: **Export products.json** (download, to update the repo defaults), **Reset to default data**. Drop the Firestore-only features (backup-vs-live view, "to integers"). Commit.
 - [ ] **3.4** Links: shop footer "Admin (demo)" → `admin.html`; admin "Back to shop" → `index.html` (relative, not the GitHub URL).
 - [ ] **3.5** In `ecommerce-admin`: README note "Moved into ecommerce-avia (admin.html)". Commit there (ask). Sergey archives the repo on github.com after stage 5.
@@ -155,3 +157,4 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - 2026-12-14 (later): 0.1 export saved to `data-export/2026-12-14/` (cartsData 4 lines, not 2: incl. Sergey's test). 0.2 rules published by Sergey. 0.3 terminal + live UI tests passed (order 1DH4KO85). 0.4 committed on `upgrade-2026`. Next: stage 1.1 (branch exists), 1.2.
 - 2026-12-14 (later): Stage 1 done (1.2–1.6 + test), 6 commits on `upgrade-2026` (branch pushed to GitHub as backup after the session). Vite 8.4.3. Next: Session B, stage 2.1.
 - 2026-12-15: Stage 2 done (2.1–2.6 + tests): shop runs without Firebase, photos back (B1 fixed locally), 7 demo orders as starting history, Reset demo data button. Next: Session C, stage 3 (merge admin).
+- 2026-12-25: Session C started: 3.1 + 3.2 done, 3 code commits on `upgrade-2026` (local, not pushed). Next: Sergey tests the admin, then 3.3 (Export + Reset buttons), 3.4 (links).
