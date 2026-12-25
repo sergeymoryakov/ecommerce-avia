@@ -1,229 +1,162 @@
-// SET VIEW MODULE:
+// Admin view: builds the product table and reads values back from it.
+
+// Table columns, in this order. "key" = field name in products.json.
+const PRODUCT_FIELDS = [
+    { key: "itemName", label: "Name", required: true },
+    { key: "itemPN", label: "Part number" },
+    { key: "itemCat", label: "Category" },
+    { key: "itemPrice", label: "Price", type: "number", step: "any" },
+    { key: "itemCurrency", label: "Currency" },
+    { key: "itemQty", label: "Quantity", type: "number", step: "1" },
+    { key: "itemCondition", label: "Condition" },
+    { key: "itemLeadTime", label: "Lead time" },
+    { key: "itemCertification", label: "Certification" },
+    { key: "itemSN", label: "Serial number" },
+    { key: "itemImg", label: "Photo file" },
+    { key: "itemDescription", label: "Description" },
+    { key: "transDate", label: "Transaction date" },
+    { key: "transId", label: "Transaction ID" },
+    // Ids link products to carts and orders, so they can't be edited
+    { key: "itemId", label: "Item ID", readOnly: true },
+    { key: "docId", label: "Document ID", readOnly: true },
+];
+
+const ROW_ACTIONS = [
+    { action: "save", label: "Save" },
+    { action: "clone", label: "Clone" },
+    { action: "delete", label: "Delete" },
+];
+
 export class AdminView {
     constructor() {
-        this.containerLeftNode = document.getElementById("containerLeft");
-        this.containerRightNode = document.getElementById("containerRight");
-
-        // For Test - TBS only:
-        this.testBtnNode = document.getElementById("testBtn");
-        this.backupBtnNode = document.getElementById("backupBtn");
-        this.getServerBtnNode = document.getElementById("getServerBtn");
-        this.getLocalBtnNode = document.getElementById("getLocalBtn");
-        this.parseIntBtnNode = document.getElementById("parseIntBtn");
+        this.tableContainerNode = document.getElementById("productTable");
+        this.statusNode = document.getElementById("adminStatus");
     }
-    checkModuleLinkage = () => {
-        console.log("HELLO, AdminView is connected!");
-    };
 
-    clearContainerLeft = () => {
-        this.containerLeftNode.innerHTML = "";
-    };
+    // --- Table ---
 
-    clearContainerRight = () => {
-        this.containerRightNode.innerHTML = "";
-    };
+    renderProductTable = (products) => {
+        const table = document.createElement("table");
+        table.className = "db-section__table";
 
-    createHeaderRow = (doc) => {
-        const newHeaderRow = document.createElement("tr");
+        const head = document.createElement("thead");
+        head.appendChild(this.createHeaderRow());
 
-        // create two empty elements and add as first child:
-        const newEmptyElement1 = document.createElement("th");
-        newEmptyElement1.classList = "db-section__table_cell";
-        newHeaderRow.appendChild(newEmptyElement1);
-        const newEmptyElement2 = document.createElement("th");
-        newEmptyElement2.classList = "db-section__table_cell";
-        newHeaderRow.appendChild(newEmptyElement2);
-
-        // Sort keys:
-        const keys = Object.keys(doc).sort();
-
-        // create header cells in loop
-        for (const key of keys) {
-            const newHeaderElement = document.createElement("th");
-            newHeaderElement.classList = "db-section__table_cell";
-            newHeaderElement.innerText = `${key}`;
-            newHeaderRow.appendChild(newHeaderElement);
+        const body = document.createElement("tbody");
+        for (const product of products) {
+            body.appendChild(this.createProductRow(product));
         }
 
-        // Add another empty element at the end of the row:
-        const newEmptyElement3 = document.createElement("th");
-        newEmptyElement3.classList = "db-section__table_cell";
-        newHeaderRow.appendChild(newEmptyElement3);
-
-        return newHeaderRow;
+        table.append(head, body);
+        this.tableContainerNode.replaceChildren(table);
     };
 
-    // NOTE: isBackup - a backupInstancevalidator:
-    // 0 - dataInstance
-    // 1 - backupInstance
-    createDataRow = (doc, arrayName, isBackup) => {
-        // FOR TBS ONLY:
-        // console.log("doc.id: ", doc.id);
-        // console.log("doc.docId: ", doc.docId);
+    createHeaderRow = () => {
+        const row = document.createElement("tr");
+        for (const label of [
+            "Actions",
+            ...PRODUCT_FIELDS.map((field) => field.label),
+        ]) {
+            const cell = document.createElement("th");
+            cell.className = "db-section__table_cell";
+            cell.scope = "col";
+            cell.textContent = label;
+            row.appendChild(cell);
+        }
+        return row;
+    };
 
-        const newDataRow = document.createElement("tr");
+    createProductRow = (product) => {
+        const row = document.createElement("tr");
+        row.dataset.docId = product.docId;
 
-        // create two button elements and add as first child:
-        const newButtonElement1 = document.createElement("td");
-        newButtonElement1.classList = "db-section__table_cell";
-        const newButton1 = document.createElement("button");
-        newButton1.classList = "db-section__table_btn add-btn";
-        newButton1.id = `${isBackup}_${arrayName}_${doc.docId}_addBtn`;
-        newButton1.innerText = "+";
-        newButtonElement1.appendChild(newButton1);
-        newDataRow.appendChild(newButtonElement1);
+        const actionsCell = document.createElement("td");
+        actionsCell.className = "db-section__table_cell admin-actions";
+        for (const { action, label } of ROW_ACTIONS) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "db-section__table_btn";
+            button.dataset.action = action;
+            button.textContent = label;
+            actionsCell.appendChild(button);
+        }
+        row.appendChild(actionsCell);
 
-        const newButtonElement2 = document.createElement("td");
-        newButtonElement2.classList = "db-section__table_cell";
-        const newButton2 = document.createElement("button");
-        newButton2.classList = "db-section__table_btn updt-btn";
-        newButton2.id = `${isBackup}_${arrayName}_${doc.docId}_updtBtn`;
-        newButton2.innerText = "u";
-        newButtonElement2.appendChild(newButton2);
-        newDataRow.appendChild(newButtonElement2);
-
-        // Sort keys
-        const keys = Object.keys(doc).sort();
-        for (const key of keys) {
-            const value = doc[key];
-
-            // Add table cell element, class and ID:
-            const newDataElement = document.createElement("td");
-            newDataElement.classList = "db-section__table_cell";
-            newDataElement.id = `${isBackup}_${arrayName}_${doc.docId}_${key}`;
-
-            const newInput = document.createElement("input");
-            newInput.type = "text";
-            newInput.id = `${isBackup}_${arrayName}_${doc.docId}_${key}_input`;
-            newInput.value = `${value}`;
-
-            newDataElement.appendChild(newInput);
-            newDataRow.appendChild(newDataElement);
+        for (const field of PRODUCT_FIELDS) {
+            const cell = document.createElement("td");
+            cell.className = "db-section__table_cell";
+            cell.appendChild(this.createInput(field, product[field.key]));
+            row.appendChild(cell);
         }
 
-        // Add another button element to the end of row:
-        const newButtonElement3 = document.createElement("td");
-        newButtonElement3.classList = "db-section__table_cell";
-        const newButton3 = document.createElement("button");
-        newButton3.classList = "db-section__table_btn del-btn";
-        newButton3.id = `${isBackup}_${arrayName}_${doc.docId}_delBtn`;
-        newButton3.innerText = "-";
-        newButtonElement3.appendChild(newButton3);
-        newDataRow.appendChild(newButtonElement3);
-
-        return newDataRow;
+        this.updateRowLabels(row, product);
+        return row;
     };
 
-    createTable = (array, arrayName, isBackup) => {
-        // Create new Table
-        const newTable = document.createElement("table");
-
-        // create Header Row and add to Table:
-        const headerRow = this.createHeaderRow(array[0]);
-        newTable.appendChild(headerRow);
-
-        // create Data Rows and add to Table
-        for (const doc of array) {
-            const dataRow = this.createDataRow(doc, arrayName, isBackup);
-            newTable.appendChild(dataRow);
+    createInput = (field, value) => {
+        const input = document.createElement("input");
+        input.name = field.key;
+        input.type = field.type ?? "text";
+        input.readOnly = field.readOnly ?? false;
+        input.required = field.required ?? false;
+        if (field.type === "number") {
+            input.min = "0";
+            input.step = field.step;
+            input.required = true;
         }
-        return newTable;
+        input.value = value ?? "";
+        return input;
     };
 
-    renderTable = (array, arrayName, isBackup) => {
-        const tableWrapper = document.createElement("div");
-        tableWrapper.classList = "db-section";
-
-        const tableTitle = document.createElement("h2");
-        tableTitle.classList = "db-section__title";
-        tableTitle.id = `${isBackup}_${arrayName}`;
-        tableTitle.innerText = arrayName;
-
-        const table = this.createTable(array, arrayName, isBackup);
-        table.classList = "db-section__table";
-
-        tableWrapper.appendChild(tableTitle);
-        tableWrapper.appendChild(table);
-
-        this.containerLeftNode.appendChild(tableWrapper);
-    };
-
-    // createMenuBtn = (arrayName) => {
-    //     const menuBtnWrapper = document.createElement("li");
-    //     menuBtnWrapper.classList = "menu-btn-wrapper";
-
-    //     const menuBtn = document.createElement("a");
-    //     menuBtn.classList = "menu-btn";
-    //     menuBtn.href = `#0_${arrayName}`;
-    //     menuBtn.innerText = `${arrayName}`;
-
-    //     menuBtnWrapper.appendChild(menuBtn);
-    //     return menuBtnWrapper;
-    // };
-
-    // createMenu = (collectionNames) => {
-    //     // Init menu wrapper:
-    //     const menuWrapper = document.createElement("div");
-    //     menuWrapper.classList = "menu-section";
-
-    //     // Add menu title:
-    //     const menuTitle = document.createElement("h2");
-    //     menuTitle.classList = "menu-title";
-    //     menuTitle.innerText = "Tables";
-    //     menuWrapper.appendChild(menuTitle);
-
-    //     // Create menu list:
-    //     const menuList = document.createElement("ul");
-
-    //     for (const arrayName of collectionNames) {
-    //         const newBtn = this.createMenuBtn(arrayName);
-    //         menuList.appendChild(newBtn);
-    //     }
-
-    //     // Add menu to wrapper:
-    //     menuWrapper.appendChild(menuList);
-
-    //     return menuWrapper;
-    // };
-
-    createMenuBtn = (arrayName) => {
-        const menuBtn = document.createElement("a");
-        menuBtn.classList = "admin-btn";
-        menuBtn.href = `#0_${arrayName}`;
-        menuBtn.innerText = `${arrayName}`;
-
-        return menuBtn;
-    };
-
-    createMenu = (collectionNames) => {
-        // Init menu wrapper:
-        const menuWrapper = document.createElement("div");
-        menuWrapper.classList = "menu-section";
-
-        // Add menu title:
-        const menuTitle = document.createElement("h2");
-        menuTitle.classList = "menu-title";
-        menuTitle.innerText = "DB Collections";
-        menuWrapper.appendChild(menuTitle);
-
-        // Create menu list:
-        const menuDiv = document.createElement("div");
-        menuDiv.classList = "nav-bar";
-
-        for (const arrayName of collectionNames) {
-            const newBtn = this.createMenuBtn(arrayName);
-            menuDiv.appendChild(newBtn);
+    // Names for screen readers, e.g. "Price, Oil Filter" and "Delete Oil Filter"
+    updateRowLabels = (row, product) => {
+        for (const { key, label } of PRODUCT_FIELDS) {
+            this.getInput(row, key).ariaLabel = `${label}, ${product.itemName}`;
         }
-
-        // Add menu to wrapper:
-        menuWrapper.appendChild(menuDiv);
-
-        return menuWrapper;
+        for (const { action, label } of ROW_ACTIONS) {
+            row.querySelector(`[data-action="${action}"]`).ariaLabel =
+                `${label} ${product.itemName}`;
+        }
     };
 
-    renderMenu = (collectionNames) => {
-        this.clearContainerRight();
-        const menu = this.createMenu(collectionNames);
-        this.containerRightNode.appendChild(menu);
+    addRowAfter = (row, product) => {
+        const newRow = this.createProductRow(product);
+        row.after(newRow);
+        this.getInput(newRow, "itemName").focus();
+    };
+
+    removeRow = (row) => row.remove();
+
+    // --- Reading values ---
+
+    getInput = (row, key) => row.querySelector(`input[name="${key}"]`);
+
+    isRowValid = (row) => {
+        // A name of only spaces counts as empty
+        const nameInput = this.getInput(row, "itemName");
+        nameInput.value = nameInput.value.trim();
+
+        return [...row.querySelectorAll("input")].every((input) =>
+            input.reportValidity()
+        );
+    };
+
+    // Editable values of one row; number fields come back as real numbers
+    readRow = (row) => {
+        const values = {};
+        for (const { key, type, readOnly } of PRODUCT_FIELDS) {
+            if (readOnly) continue;
+            const input = this.getInput(row, key);
+            values[key] =
+                type === "number" ? input.valueAsNumber : input.value.trim();
+        }
+        return values;
+    };
+
+    // --- Messages ---
+
+    showStatus = (message, isError = false) => {
+        this.statusNode.textContent = message;
+        this.statusNode.classList.toggle("admin-status--error", isError);
     };
 }

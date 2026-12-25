@@ -1,6 +1,6 @@
 // store.js: the ONLY data layer of the app (phase 1: no backend).
 // Default data comes from src/data/*.json (built into the site).
-// Visitor changes (cart, new orders, later admin edits) are kept in this
+// Visitor changes (cart, new orders, admin edits) are kept in this
 // browser's localStorage under keys starting with "avia.".
 // Phase 2 (backend) replaces this file; shop and admin code stay the same.
 
@@ -11,7 +11,7 @@ import defaultOrders from "../../data/orders.json";
 import defaultOrderItems from "../../data/order-items.json";
 
 const KEYS = {
-    products: "avia.products", // admin override (stage 3)
+    products: "avia.products", // products edited in the admin panel
     cart: "avia.cart",
     orders: "avia.orders",
     orderItems: "avia.orderItems",
@@ -29,11 +29,14 @@ const readStored = (key) => {
     }
 };
 
+// Returns true when saved, false when not
 const writeStored = (key, value) => {
     try {
         localStorage.setItem(key, JSON.stringify(value));
+        return true;
     } catch (error) {
         console.warn(`Could not save "${key}" to localStorage:`, error);
+        return false;
     }
 };
 
@@ -47,6 +50,9 @@ export const getProducts = () => {
     const products = Array.isArray(stored) ? stored : copy(defaultProducts);
     return products.sort((a, b) => a.itemName.localeCompare(b.itemName));
 };
+
+// Used by the admin panel; returns true when saved
+export const saveProducts = (products) => writeStored(KEYS.products, products);
 
 export const getUser = () => copy(defaultUser);
 

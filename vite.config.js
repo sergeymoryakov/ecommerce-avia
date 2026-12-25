@@ -13,7 +13,7 @@ export default defineConfig({
         rolldownOptions: {
             input: {
                 main: resolve(import.meta.dirname, "index.html"),
-                // admin: resolve(import.meta.dirname, "admin.html"), // stage 3
+                admin: resolve(import.meta.dirname, "admin.html"),
             },
         },
     },

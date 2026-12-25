@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Admin Panel</title>
+        <title>Admin (demo) | Aviation Marketplace</title>
         <link
             rel="icon"
             href="./src/other_assets/favicon_AM_gold.png"
@@ -28,24 +28,14 @@
                     rel="noopener noreferrer"
                     >Back to Marketplace</a
                 >
-                <button class="admin-btn" id="getServerBtn">
-                    Display Firestore Tables
-                </button>
-                <button class="admin-btn" id="getLocalBtn">
-                    Display Backup & Firestore Tables
-                </button>
-                <button class="admin-btn" id="parseIntBtn">
-                    Pricing Data to Integers
-                </button>
-                <button class="admin-btn" id="testBtn">
-                    Display Firestore to Console
-                </button>
-                <button class="admin-btn" id="backupBtn">
-                    Backup to JSON File
-                </button>
             </div>
-            <div class="nav-collections" id="containerRight"></div>
-            <div class="tables-collections" id="containerLeft"></div>
+            <h1 class="db-section__title">Products</h1>
+            <p class="admin-note">
+                Demo product editor. Changes are saved only in this browser.
+                Press Save in a row to keep your edits in that row.
+            </p>
+            <p class="admin-status" id="adminStatus" role="status"></p>
+            <div class="db-section" id="productTable"></div>
         </div>
         <script type="module" src="./src/js/admin/admin-index.js"></script>
     </body>

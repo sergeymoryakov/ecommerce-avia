@@ -148,3 +148,38 @@
     color: var(--clr-black);
     background-color: var(--clr-white);
 }
+
+/* Product editor */
+.admin-note {
+    margin: 0.5em 0;
+    line-height: 1.4;
+}
+
+/* Stays visible while scrolling down the long table */
+.admin-status {
+    position: sticky;
+    top: 0;
+    padding: 0.5em 0;
+    min-height: 2em;
+    font-weight: 700;
+    color: var(--clr-green);
+    background-color: var(--clr-white);
+}
+
+.admin-status--error {
+    color: #b00020;
+}
+
+.admin-actions {
+    white-space: nowrap;
+}
+
+.admin-actions .db-section__table_btn {
+    margin: 0.2em;
+    padding: 0.4em 0.6em;
+}
+
+.db-section input:read-only {
+    color: var(--clr-grey);
+    background-color: var(--clr-background);
+}

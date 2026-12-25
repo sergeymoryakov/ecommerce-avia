@@ -1066,7 +1066,7 @@ export class Controller {
         // "Reset demo data" button in the welcome popup
         if (target.id === "resetDemoBtn") {
             const confirmed = window.confirm(
-                "Reset demo data? Your cart and the orders you placed in this browser will be removed."
+                "Reset demo data? Your cart, the orders you placed and your product edits in this browser will be removed."
             );
             if (confirmed) {
                 store.resetDemoData();
