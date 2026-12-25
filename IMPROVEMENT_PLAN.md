@@ -123,7 +123,7 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - [x] **3.4** Links: shop footer "Admin (demo)" → `admin.html`; admin "Back to shop" → `index.html` (relative, not the GitHub URL).
   - 3.3 + 3.4 done 2026-12-25. Export of unedited data is byte-identical to `src/data/products.json`. Extra fix: new orders keep the price they were placed at (old demo orders have no saved price, they show today's).
 - [x] **3.5** In `ecommerce-admin`: README note "Moved into ecommerce-avia (admin.html)". Commit there (ask). Sergey archives the repo on github.com after stage 5.
-  - Done 2026-12-25: README note + `ARCHITECTURE.md` committed in `ecommerce-admin` (local, **not pushed yet**: push before archiving the repo).
+  - Done 2026-12-25: README note + `ARCHITECTURE.md` committed in `ecommerce-admin` (pushed 2026-12-25).
 - [x] **Tests** (2026-12-25: Sergey + Claude, all OK): change a price in admin → shop shows it after reload (same browser) and the cart total follows; clone → new product appears with its photo; delete asks first; Reset restores 35 products; exported JSON opens and matches the screen.
 
 ## Stage 4: Cleanup, accessibility, docs (Session D)
