@@ -25,3 +25,14 @@ node_modules/
 # Ignore specific files
 
 .DS_Store
+
+# Never commit secrets (keys, passwords, tokens)
+
+.env*
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials*
+secrets*
+*token*
