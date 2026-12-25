@@ -47,6 +47,18 @@ let sessionIdCartDetails = {
 const POPUP_OPEN_CLASSNAME = "popup-container-open";
 const BODY_FIXED_CLASSNAME = "body-fixed";
 
+// Shown in old orders when a product was deleted in the admin panel
+const REMOVED_PRODUCT = {
+    itemName: "Product no longer available",
+    itemPN: "n/a",
+    itemCondition: "n/a",
+    itemCertification: "n/a",
+    itemLeadTime: "n/a",
+    itemCurrency: "Price",
+    itemPrice: "n/a",
+    itemImg: "",
+};
+
 // let newOrderDetails = {
 //     // userId: "1001",
 //     // userName: "Mattew Yampolski",
@@ -181,11 +193,17 @@ export class Controller {
     // Get or Update data from store.js and keep in local dataBase{}.
     // (Same shape as the old Firestore collections, so the rest of the code is unchanged.)
     getUpdateLocalDataBase = () => {
+        const productItems = store.getProducts();
+        const productIds = new Set(productItems.map((item) => item.itemId));
+
         dataBase = {
-            productItems: store.getProducts(),
+            productItems,
             usersData: [store.getUser()],
             customersData: [store.getCustomer()],
-            cartsData: store.getCart(),
+            // Skip cart lines whose product was deleted in the admin panel
+            cartsData: store
+                .getCart()
+                .filter((line) => productIds.has(line.itemId)),
             ordersData: store.getOrders(),
             orderItemsData: store.getOrderItems(),
         };
@@ -523,7 +541,9 @@ export class Controller {
         cartItems.classList = "checkout-cart-items";
 
         for (const productItem of orderItemsToDisplay) {
-            const productData = this.getProductObjectById(productItem.itemId);
+            const productData = this.getProductObjectById(
+                productItem.itemId
+            ) ?? { ...REMOVED_PRODUCT, itemId: productItem.itemId };
             // Third argument ("checkout-cart-item") is a classList to pass to 'div' element
             // Fourth argument ("true") is for not to create a "qty update" feature
             cartItems.appendChild(
