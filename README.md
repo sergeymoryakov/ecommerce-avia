@@ -1,40 +1,54 @@
-# Aviation eCommerce
+# Aviation Marketplace
 
-## Description
+A demo online shop for aviation parts, from filters and wheels to engines and whole aircraft. It is a **learning project** written in plain JavaScript, without a framework.
 
-Welcome to Aviation eCommerce, a training project designed as an online store for aviation products. From filter elements and spare wheels to engines and even aircraft, this application aims to cover a broad spectrum of aviation assets. Developed by Seppo.digital studio, this project serves as a practical example of an eCommerce platform and is intended for educational purposes.
+**Live demo:** <https://sergeymoryakov.github.io/ecommerce-avia/>
 
-## 🚀 Features
+![Shop on a desktop screen: product cards on the left, cart and order history on the right](screenshots/shop-desktop.jpg)
 
--   **Product Browsing:** Users can browse through a wide range of aviation products, including spare parts, components, manuals, and even entire aircraft.
--   **Detailed Product Information:** Clicking on a product card reveals additional details such as product descriptions, prices, availability, and certifications.
--   **Cart Management:** Users can add or remove products to/from their cart, adjust quantities, and review pricing details.
--   **Order Placement:** The checkout stage allows users to review their orders, update billing information, select payment methods, and ultimately, place their orders.
+<img src="screenshots/shop-phone.jpg" alt="Shop on a phone: cart on top, products below" width="260" />
 
-## 💻 Technologies Used
+> All people, companies, products and prices are fictitious. Nothing is for sale, and no real order or payment is made.
 
-The application is built using:
+## What you can do
 
--   HTML
--   CSS
--   Plain JavaScript (following the MVC pattern)
--   Parcel bundler
--   Google's Firestore for backend database
+- **Browse** 35 products and open a product card with condition, certification and availability.
+- **Fill a cart**, change quantities and see the total with a 3 % handling fee.
+- **Check out**: choose a payment method, place an order and find it in the order history.
+- **Edit the products** on the [admin page](https://sergeymoryakov.github.io/ecommerce-avia/admin.html): change, clone, delete, export as JSON, reset.
+- **Use it your way**: on a phone or desktop, with a mouse, touch or only the keyboard.
 
-## 🛠 Installation
+There is no server. Your cart, orders and product edits are saved only in your own browser (`localStorage`). "Reset demo data" in the welcome message clears them.
 
-As this is a training project, there's no installation process required. Simply visit the [GitHub page](https://sergeymoryakov.github.io/ecommerce-avia/) to access the application.
+## How it is built
 
-## 🤝 Contributing
+- HTML, CSS and plain JavaScript (ES modules), split into controller and views
+- [Vite](https://vite.dev/) for local development and the build; no other dependencies
+- Product data in JSON files, hosted on GitHub Pages
 
-Feedback, comments, and other forms of collaboration are welcome! Feel free to contribute by opening an issue, submitting a pull request, or directly reaching out to us.
+How the parts work together: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## 📝 License
+## Run it on your computer
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+You need [Node.js](https://nodejs.org/) 22.12 or newer.
 
-## 📞 Contact Information
+```bash
+git clone https://github.com/sergeymoryakov/ecommerce-avia.git
+cd ecommerce-avia
+npm install      # download Vite (once)
+npm run dev      # start the shop at http://localhost:5173
+```
 
--   GitHub: [sergeymoryakov](https://github.com/sergeymoryakov)
--   LinkedIn: [Sergey Moryakov](https://www.linkedin.com/in/sergey-moryakov/)
--   Email: [seppo.digital@gmail.com](mailto:seppo.digital@gmail.com)
+`npm run build` creates the finished site, and `npm run preview` shows that build locally.
+
+## History
+
+The first version (2023) used Parcel and Google Firebase, with a separate admin project. In December 2026 it was rebuilt with Vite, without a backend, and with the admin page included.
+
+## License
+
+[MIT](LICENSE.md)
+
+## Contact
+
+Sergey Moryakov: [GitHub](https://github.com/sergeymoryakov) · [LinkedIn](https://www.linkedin.com/in/sergey-moryakov/) · [seppo.digital@gmail.com](mailto:seppo.digital@gmail.com)
