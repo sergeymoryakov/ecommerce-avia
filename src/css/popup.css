@@ -22,6 +22,8 @@
 .popup-container-open {
     opacity: 1;
     visibility: visible;
+    /* Visible at once (only the fade is slow), so it can receive focus */
+    transition: opacity 1s ease;
 }
 
 .popup-content {

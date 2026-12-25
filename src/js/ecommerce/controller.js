@@ -715,45 +715,71 @@ export class Controller {
 
     // *** POPUP SECTION FUNCTIONS ***
     activatePopupWelcomeDisclaimer = () => {
-        // Clear Popup Content
-        this.popupContentNode.innerHTML = "";
-        const newContent = this.viewPopup.createPopupMessage(
-            welcomeDisclaimer,
-            true
+        this.openPopup(
+            this.viewPopup.createPopupMessage(welcomeDisclaimer, true),
+            "Welcome"
         );
-        this.popupContentNode.appendChild(newContent);
-        this.togglePopup();
     };
 
     activatePopupMessage = (customMessage) => {
-        // Clear Popup Content
-        this.popupContentNode.innerHTML = "";
-        const newContent = this.viewPopup.createPopupMessage(customMessage);
-        this.popupContentNode.appendChild(newContent);
-        this.togglePopup();
+        this.openPopup(
+            this.viewPopup.createPopupMessage(customMessage),
+            "Message"
+        );
     };
 
     activatePopupUpdateAddress = () => {
-        // Clear Popup Content
-        this.popupContentNode.innerHTML = "";
-        const newAddress =
-            this.viewPopup.createPopupUpdateAddress(sessionIdCartDetails);
-        this.popupContentNode.appendChild(newAddress);
-        this.togglePopup();
+        this.openPopup(
+            this.viewPopup.createPopupUpdateAddress(sessionIdCartDetails),
+            "Update bill to address"
+        );
     };
 
     activatePopupUpdatePaymentMethod = () => {
-        // Clear Popup Content
-        this.popupContentNode.innerHTML = "";
-        this.popupContentNode.appendChild(
-            this.viewPopup.createPopupUpdatePaymentMethod(paymentMethods)
+        this.openPopup(
+            this.viewPopup.createPopupUpdatePaymentMethod(paymentMethods),
+            "Update payment method"
         );
-        this.togglePopup();
     };
 
-    togglePopup = () => {
-        this.bodyNode.classList.toggle(BODY_FIXED_CLASSNAME);
-        this.containerPupupNode.classList.toggle(POPUP_OPEN_CLASSNAME);
+    // "label" = popup name for screen readers
+    openPopup = (content, label) => {
+        this.focusBeforePopup = document.activeElement;
+
+        this.popupContentNode.replaceChildren(content);
+        this.popupContentNode.ariaLabel = label;
+        this.bodyNode.classList.add(BODY_FIXED_CLASSNAME);
+        this.containerPupupNode.classList.add(POPUP_OPEN_CLASSNAME);
+
+        this.setPageInert(true);
+        this.popupContentNode.focus();
+    };
+
+    closePopup = () => {
+        this.bodyNode.classList.remove(BODY_FIXED_CLASSNAME);
+        this.containerPupupNode.classList.remove(POPUP_OPEN_CLASSNAME);
+        this.setPageInert(false);
+
+        // Back to the button that opened the popup, if it still exists
+        if (this.focusBeforePopup?.isConnected) {
+            this.focusBeforePopup.focus();
+        } else {
+            this.focusContainerLeft();
+        }
+    };
+
+    // "inert" = the page behind the popup can't be clicked or reached with Tab
+    setPageInert = (isInert) => {
+        for (const node of this.bodyNode.children) {
+            if (node !== this.containerPupupNode) node.inert = isInert;
+        }
+    };
+
+    // Esc closes the popup (for the welcome popup: same as "I Agree")
+    handleKeyDown = (event) => {
+        const isPopupOpen =
+            this.containerPupupNode.classList.contains(POPUP_OPEN_CLASSNAME);
+        if (event.key === "Escape" && isPopupOpen) this.closePopup();
     };
 
     // Function to handle radio button selection in POPUP SECTION
@@ -901,7 +927,7 @@ export class Controller {
 
         // Update button in Update Address section
         if (target.id === "agreeBtn") {
-            this.togglePopup();
+            this.closePopup();
         }
 
         // "Reset demo data" button in the welcome popup
@@ -917,7 +943,7 @@ export class Controller {
 
         // Update Address Button
         if (target.id === "updateAddressBtn") {
-            this.togglePopup();
+            this.closePopup();
             this.activatePopupMessage(errorInsufficientPermission);
         }
 
@@ -925,7 +951,7 @@ export class Controller {
         if (target.id === "updatePaymentMethodBtn") {
             this.updatePaymentMethodInSession();
             this.renderCheckOutPanel();
-            this.togglePopup();
+            this.closePopup();
         }
     };
 
@@ -944,5 +970,7 @@ export class Controller {
             "click",
             this.handleButtonsClickPupup
         );
+
+        document.addEventListener("keydown", this.handleKeyDown);
     };
 }
