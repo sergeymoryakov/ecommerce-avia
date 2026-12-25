@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Admin Panel</title>
+        <link
+            rel="icon"
+            href="./src/other_assets/favicon_AM_gold.png"
+            type="image/png"
+        />
+        <link rel="stylesheet" href="./src/css/reset.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./src/css/index.css" />
+    </head>
+    <body>
+        <div class="admin-container">
+            <div class="nav-bar">
+                <a
+                    class="admin-btn"
+                    href="https://sergeymoryakov.github.io/ecommerce-avia/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Back to Marketplace</a
+                >
+                <button class="admin-btn" id="getServerBtn">
+                    Display Firestore Tables
+                </button>
+                <button class="admin-btn" id="getLocalBtn">
+                    Display Backup & Firestore Tables
+                </button>
+                <button class="admin-btn" id="parseIntBtn">
+                    Pricing Data to Integers
+                </button>
+                <button class="admin-btn" id="testBtn">
+                    Display Firestore to Console
+                </button>
+                <button class="admin-btn" id="backupBtn">
+                    Backup to JSON File
+                </button>
+            </div>
+            <div class="nav-collections" id="containerRight"></div>
+            <div class="tables-collections" id="containerLeft"></div>
+        </div>
+        <script type="module" src="./src/js/admin/admin-index.js"></script>
+    </body>
+</html>
