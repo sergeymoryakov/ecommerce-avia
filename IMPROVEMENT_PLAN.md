@@ -122,8 +122,9 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - [x] **3.3** New buttons: **Export products.json** (download, to update the repo defaults), **Reset to default data**. Drop the Firestore-only features (backup-vs-live view, "to integers"). Commit.
 - [x] **3.4** Links: shop footer "Admin (demo)" → `admin.html`; admin "Back to shop" → `index.html` (relative, not the GitHub URL).
   - 3.3 + 3.4 done 2026-12-25. Export of unedited data is byte-identical to `src/data/products.json`. Extra fix: new orders keep the price they were placed at (old demo orders have no saved price, they show today's).
-- [ ] **3.5** In `ecommerce-admin`: README note "Moved into ecommerce-avia (admin.html)". Commit there (ask). Sergey archives the repo on github.com after stage 5.
-- [ ] **Tests:** change a price in admin → shop shows it after reload (same browser) and the cart total follows; clone → new product appears with its photo; delete asks first; Reset restores 35 products; exported JSON opens and matches the screen.
+- [x] **3.5** In `ecommerce-admin`: README note "Moved into ecommerce-avia (admin.html)". Commit there (ask). Sergey archives the repo on github.com after stage 5.
+  - Done 2026-12-25: README note + `ARCHITECTURE.md` committed in `ecommerce-admin` (local, **not pushed yet**: push before archiving the repo).
+- [x] **Tests** (2026-12-25: Sergey + Claude, all OK): change a price in admin → shop shows it after reload (same browser) and the cart total follows; clone → new product appears with its photo; delete asks first; Reset restores 35 products; exported JSON opens and matches the screen.
 
 ## Stage 4: Cleanup, accessibility, docs (Session D)
 
@@ -132,6 +133,7 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - [ ] **4.3** Accessibility: `alt` = product name on every photo; product cards reachable by keyboard (real `<button>` or `tabindex` + Enter); visible focus style; popup closable with Esc; contrast check; one `<h1>`.
 - [ ] **4.4** Mobile check of every screen (product list, card, cart, checkout, order, popup, admin) at 375 px.
 - [ ] **4.5** Docs: rewrite `README.md` (what, how to run, live link, "learning project" note, screenshot); one license (MIT or ISC: Sergey decides); update `ARCHITECTURE.md` and `CLAUDE.md` to the new structure.
+- [ ] **4.6** `.gitignore`: add secret-type patterns (`.env*`, `*.pem`, `*.key`, `*.p12`, `id_rsa*`, `credentials*`, `secrets*`, `*token*`); none are listed today.
 - [ ] **Tests:** full click-through with keyboard only; full click-through at 375 px and 1280 px; console clean; `npm run build` size report (expect ≈ 1.5 MB incl. photos, vs 472 MB `/docs` today).
 
 ## Stage 5: Publish (Session D)
@@ -160,3 +162,4 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - 2026-12-15: Stage 2 done (2.1–2.6 + tests): shop runs without Firebase, photos back (B1 fixed locally), 7 demo orders as starting history, Reset demo data button. Next: Session C, stage 3 (merge admin).
 - 2026-12-25: Session C started: 3.1 + 3.2 done, 3 code commits on `upgrade-2026` (local, not pushed). Next: Sergey tests the admin, then 3.3 (Export + Reset buttons), 3.4 (links).
 - 2026-12-25 (later): Sergey tested 3.2: OK. 3.3 + 3.4 + order price fix done (local commits, not pushed). Next: Sergey's short test, 3.5 (README note in `ecommerce-admin`), push as backup, then Session D (stage 4).
+- 2026-12-25 (evening): Stage 3 done (3.5 + Sergey's tests). `upgrade-2026` pushed as backup after a gitleaks check (no leaks). Next: Session D, stage 4.1.
