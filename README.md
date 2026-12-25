@@ -43,7 +43,7 @@ npm run dev      # start the shop at http://localhost:5173
 
 ## History
 
-The first version (2023) used Parcel and Google Firebase, with a separate admin project. In December 2026 it was rebuilt with Vite, without a backend, and with the admin page included.
+The first version (2023) used Parcel and Google Firebase, with a separate admin project. In December 2026, in cooperation with [Claude](https://claude.com/claude-code), it was rebuilt with Vite, without a backend, and with the admin page included.
 
 ## License
 
