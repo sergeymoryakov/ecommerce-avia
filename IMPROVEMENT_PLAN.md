@@ -117,10 +117,11 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 
 - [x] **3.1** Copy admin JS into `src/js/admin/`, its page into `admin.html`, CSS into `src/css/admin.css` (the shop already has an older `admin.css`: compare first). Commit: `Copy admin panel from ecommerce-admin`.
 - [x] **3.2** Switch the admin to `store.js`: table of products (and the user/customer record). Clone, edit, delete (**with confirmation**). Numbers stay numbers (input type `number` for price/qty). Commit.
-  - Done 2026-12-25 (Session C). Differences from the plan: only **products** are editable (one user + one customer record: clone/delete make no sense there). `admin.css`, photos and favicon were identical, so only the page + 3 JS files were copied. The Firestore-only buttons went already here (their code is gone). Shop made safe for deleted products: cart line skipped, old orders show "Product no longer available". Claude's browser tests passed (dev + build); Sergey's test still open.
+  - Done 2026-12-25 (Session C). Differences from the plan: only **products** are editable (one user + one customer record: clone/delete make no sense there). `admin.css`, photos and favicon were identical, so only the page + 3 JS files were copied. The Firestore-only buttons went already here (their code is gone). Shop made safe for deleted products: cart line skipped, old orders show "Product no longer available". Claude's browser tests passed (dev + build); Sergey's test passed too.
   - Decided for 3.3: the admin Reset restores **products only** (cart and orders stay).
-- [ ] **3.3** New buttons: **Export products.json** (download, to update the repo defaults), **Reset to default data**. Drop the Firestore-only features (backup-vs-live view, "to integers"). Commit.
-- [ ] **3.4** Links: shop footer "Admin (demo)" → `admin.html`; admin "Back to shop" → `index.html` (relative, not the GitHub URL).
+- [x] **3.3** New buttons: **Export products.json** (download, to update the repo defaults), **Reset to default data**. Drop the Firestore-only features (backup-vs-live view, "to integers"). Commit.
+- [x] **3.4** Links: shop footer "Admin (demo)" → `admin.html`; admin "Back to shop" → `index.html` (relative, not the GitHub URL).
+  - 3.3 + 3.4 done 2026-12-25. Export of unedited data is byte-identical to `src/data/products.json`. Extra fix: new orders keep the price they were placed at (old demo orders have no saved price, they show today's).
 - [ ] **3.5** In `ecommerce-admin`: README note "Moved into ecommerce-avia (admin.html)". Commit there (ask). Sergey archives the repo on github.com after stage 5.
 - [ ] **Tests:** change a price in admin → shop shows it after reload (same browser) and the cart total follows; clone → new product appears with its photo; delete asks first; Reset restores 35 products; exported JSON opens and matches the screen.
 
@@ -158,3 +159,4 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - 2026-12-14 (later): Stage 1 done (1.2–1.6 + test), 6 commits on `upgrade-2026` (branch pushed to GitHub as backup after the session). Vite 8.4.3. Next: Session B, stage 2.1.
 - 2026-12-15: Stage 2 done (2.1–2.6 + tests): shop runs without Firebase, photos back (B1 fixed locally), 7 demo orders as starting history, Reset demo data button. Next: Session C, stage 3 (merge admin).
 - 2026-12-25: Session C started: 3.1 + 3.2 done, 3 code commits on `upgrade-2026` (local, not pushed). Next: Sergey tests the admin, then 3.3 (Export + Reset buttons), 3.4 (links).
+- 2026-12-25 (later): Sergey tested 3.2: OK. 3.3 + 3.4 + order price fix done (local commits, not pushed). Next: Sergey's short test, 3.5 (README note in `ecommerce-admin`), push as backup, then Session D (stage 4).
