@@ -541,9 +541,12 @@ export class Controller {
         cartItems.classList = "checkout-cart-items";
 
         for (const productItem of orderItemsToDisplay) {
-            const productData = this.getProductObjectById(
-                productItem.itemId
-            ) ?? { ...REMOVED_PRODUCT, itemId: productItem.itemId };
+            const productData = {
+                ...(this.getProductObjectById(productItem.itemId) ??
+                    REMOVED_PRODUCT),
+                // Values saved with the order win (the old demo orders have no price)
+                ...productItem,
+            };
             // Third argument ("checkout-cart-item") is a classList to pass to 'div' element
             // Fourth argument ("true") is for not to create a "qty update" feature
             cartItems.appendChild(
@@ -656,10 +659,16 @@ export class Controller {
             sessionIdCartPrice
         );
         const newOrderId = newOrderDetails.orderId;
-        const newOrderItems = sessionIdCartItems.map((cartLine) => ({
-            ...cartLine,
-            orderId: newOrderId,
-        }));
+        // Keep today's price in the order: the admin may change it later
+        const newOrderItems = sessionIdCartItems.map((cartLine) => {
+            const product = this.getProductObjectById(cartLine.itemId);
+            return {
+                ...cartLine,
+                orderId: newOrderId,
+                itemPrice: product.itemPrice,
+                itemCurrency: product.itemCurrency,
+            };
+        });
 
         // 2. Save the order, empty the cart (store.js → this browser)
         store.addOrder(newOrderDetails, newOrderItems);
