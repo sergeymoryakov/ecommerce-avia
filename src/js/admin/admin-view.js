@@ -31,6 +31,8 @@ export class AdminView {
     constructor() {
         this.tableContainerNode = document.getElementById("productTable");
         this.statusNode = document.getElementById("adminStatus");
+        this.exportBtnNode = document.getElementById("exportBtn");
+        this.resetProductsBtnNode = document.getElementById("resetProductsBtn");
     }
 
     // --- Table ---
@@ -151,6 +153,20 @@ export class AdminView {
                 type === "number" ? input.valueAsNumber : input.value.trim();
         }
         return values;
+    };
+
+    // --- Export ---
+
+    // Downloads text as a file: a temporary link that is clicked by code
+    downloadFile = (fileName, text) => {
+        const blob = new Blob([text], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        link.click();
+        // Free the memory a little later, so the download can start first
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
     // --- Messages ---

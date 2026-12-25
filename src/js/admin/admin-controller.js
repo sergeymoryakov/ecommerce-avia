@@ -18,6 +18,35 @@ export class AdminController {
             "click",
             this.handleTableClick
         );
+        this.adminView.exportBtnNode.addEventListener(
+            "click",
+            this.exportProducts
+        );
+        this.adminView.resetProductsBtnNode.addEventListener(
+            "click",
+            this.resetProducts
+        );
+    };
+
+    // Same format as src/data/products.json, so the file can replace it
+    exportProducts = () => {
+        const products = store.getProducts();
+        const text = JSON.stringify(products, null, 4) + "\n";
+        this.adminView.downloadFile("products.json", text);
+        this.adminView.showStatus(
+            `Exported ${products.length} products (saved rows only).`
+        );
+    };
+
+    resetProducts = () => {
+        const confirmed = window.confirm(
+            "Reset all products to the default data? Your product edits in this browser will be removed. Cart and orders stay."
+        );
+        if (!confirmed) return;
+
+        store.resetProducts();
+        this.adminView.renderProductTable(store.getProducts());
+        this.adminView.showStatus("Products are back to the default data.");
     };
 
     // One listener for all row buttons: the button says what to do,

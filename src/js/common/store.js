@@ -40,6 +40,14 @@ const writeStored = (key, value) => {
     }
 };
 
+const removeStored = (key) => {
+    try {
+        localStorage.removeItem(key);
+    } catch (error) {
+        console.warn(`Could not remove "${key}" from localStorage:`, error);
+    }
+};
+
 // Copies, so callers can't change the defaults by accident
 const copy = (value) => structuredClone(value);
 
@@ -53,6 +61,9 @@ export const getProducts = () => {
 
 // Used by the admin panel; returns true when saved
 export const saveProducts = (products) => writeStored(KEYS.products, products);
+
+// Back to products.json; cart and orders stay
+export const resetProducts = () => removeStored(KEYS.products);
 
 export const getUser = () => copy(defaultUser);
 
@@ -102,11 +113,5 @@ export const createOrderNumber = (length = 8) => {
 // --- Reset: forget everything this browser changed ---
 
 export const resetDemoData = () => {
-    for (const key of Object.values(KEYS)) {
-        try {
-            localStorage.removeItem(key);
-        } catch (error) {
-            console.warn(`Could not remove "${key}" from localStorage:`, error);
-        }
-    }
+    Object.values(KEYS).forEach(removeStored);
 };

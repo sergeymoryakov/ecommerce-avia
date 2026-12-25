@@ -155,6 +155,13 @@
     line-height: 1.4;
 }
 
+.admin-tools {
+    margin: 1em 0 0.5em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
 /* Stays visible while scrolling down the long table */
 .admin-status {
     position: sticky;
