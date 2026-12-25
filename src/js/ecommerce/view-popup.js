@@ -1,8 +1,5 @@
 export class ViewPopup {
     constructor() {}
-    checkModuleLinkage = () => {
-        console.log("HELLO, ViewPopup is connected!");
-    };
 
     // showResetButton: true only for the welcome popup ("Reset demo data")
     createPopupMessage = (messageArray, showResetButton = false) => {

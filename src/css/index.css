@@ -1,5 +1,4 @@
 @import "./admin.css";
-@import "./spinner.css";
 @import "./cart.css";
 @import "./products.css";
 
@@ -39,7 +38,6 @@ html {
     color: var(--clr-dark);
     display: flex;
     flex-direction: column-reverse;
-    /* border: 1px dashed blue; */
 }
 
 .container-left {
@@ -49,7 +47,6 @@ html {
 
 .container-right {
     padding: 0 1em 1em 1em;
-    /* border-bottom: 2px solid var(--clr-dark); */
 }
 
 .shop-footer {
@@ -72,14 +69,11 @@ html {
     .container-left {
         flex: 3;
         max-width: 75%;
-        /* min-height: calc(100vh - 2em); */
         border-right: 3px solid var(--clr-dark);
-        /* order: 1; */
     }
 
     .container-right {
         flex: 1;
         border: none;
-        /* order: 0; */
     }
 }

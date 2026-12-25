@@ -1,16 +1,10 @@
 import iconAddOrder from "../../other_assets/icon-add-order.png";
 import iconCart from "../../other_assets/icon-cart.png";
-// import iconCc from "../../other_assets/icon-cc.png";
-// import iconOrder from "../../other_assets/icon-order.png";
 
 export class ViewProducts {
     constructor(controller) {
         this.controller = controller;
     }
-    // FOR TEST AND TBS - REMOVE FOR PROD
-    checkModuleLinkage = () => {
-        console.log("HELLO, ViewProducts is connected!");
-    };
 
     createProductItemCard = (productObject) => {
         // Create elements
@@ -66,9 +60,6 @@ export class ViewProducts {
 
     // Left Container - Render product items
     createProductItemsList = (arrayProducts) => {
-        // Clear container
-        // this.controller.clearContainerLeft();
-
         // Create product list container
         const productList = document.createElement("div");
         productList.classList = "product-list";
@@ -84,8 +75,6 @@ export class ViewProducts {
     };
 
     createDetailedProductCard = (productObject) => {
-        console.log("productObject: ", productObject);
-
         // Create elements
         const productCardMain = document.createElement("div");
         productCardMain.classList = "product-card";
@@ -177,7 +166,6 @@ export class ViewProducts {
         cardDescriptionText.classList = "product-card__description-text";
         cardDescriptionText.textContent = productObject.itemDescription;
 
-        // TO-DO STARTED
         cardImageWrapper.appendChild(image);
 
         cardSummary.appendChild(productName);
@@ -209,23 +197,5 @@ export class ViewProducts {
         productCardMain.appendChild(cardBottomWrapper);
 
         return productCardMain;
-    };
-
-    createSpinner = () => {
-        const spinnerFrame = document.createElement("div");
-        spinnerFrame.classList = "spinnerFrame";
-
-        const spinner = document.createElement("div");
-        spinner.classList = "spinner";
-        spinner.id = "spinner";
-
-        const spinnerText = document.createElement("div");
-        spinnerText.classList = "spinnerText";
-        spinnerText.textContent = "One moment, I'm downloading content...";
-
-        spinnerFrame.appendChild(spinner);
-        spinnerFrame.appendChild(spinnerText);
-
-        return spinnerFrame;
     };
 }

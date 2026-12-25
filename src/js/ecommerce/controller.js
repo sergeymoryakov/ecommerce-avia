@@ -10,7 +10,6 @@ import {
     welcomeDisclaimer,
     errorInsufficientPermission,
     errorEmptyCart,
-    // messageArrayTest,
 } from "../common/constants.js";
 
 // Init database instance (dataBase):
@@ -22,22 +21,9 @@ let sessionIdUser = {};
 let sessionIdCustomer = {};
 let sessionIdOrders = [];
 let sessionIdCartItems = [];
-let sessionIdCartPrice = {
-    // priceItems: 800000,
-    // priceHandling: 8000,
-    // priceTotal: 808000,
-};
+let sessionIdCartPrice = {};
 
-let sessionIdCartDetails = {
-    // userId: "1001",
-    // userName: "Mattew Yampolski",
-    // userEmail: "matt.y@aerosupplyplus.aero",
-    // userPhone: "+1 898 9289289",
-    // custId: "c001",
-    // custLegalName: "AeroSupplyPlus LLC",
-    // custBillToAddress: "2023, Cactus Road, Springdale, FL, 33761 USA",
-    // custHandlingFee: 1,
-};
+let sessionIdCartDetails = {};
 
 // TO-DO: MOVE TO CONSTANTS
 const POPUP_OPEN_CLASSNAME = "popup-container-open";
@@ -54,26 +40,6 @@ const REMOVED_PRODUCT = {
     itemPrice: "n/a",
     itemImg: "",
 };
-
-// let newOrderDetails = {
-//     // userId: "1001",
-//     // userName: "Mattew Yampolski",
-//     // userEmail: "matt.y@aerosupplyplus.aero",
-//     // userPhone: "+1 898 9289289",
-//     // custId: "c001",
-//     // custLegalName: "AeroSupplyPlus LLC",
-//     // custBillToAddress: "2023, Cactus Road, Springdale, FL, 33761 USA",
-//     // custHandlingFee: 1,
-//     // priceItems: 800000,
-//     // priceHandling: 8000,
-//     // priceTotal: 808000,
-//     // orderCurrency: "$",
-//     // paymentMethod: "card",
-//     // orderId: "100005",
-//     // orderDate: "20230828",
-//     // paymentDate: "20230828",
-//     // docId: "iuyreqouoqoiwyiuyorqwriuyqeoiuyrw",
-// };
 
 // Init HTML variables:
 const productsList = document.createElement("div");
@@ -98,13 +64,6 @@ export class Controller {
     }
 
     initializeAppMain = () => {
-        // TEST AND TBS - REMOVE IN PRODUCTION
-        console.log("HELLO! INIT CARRIED OUT SUCCESFULLY");
-        this.viewProducts.checkModuleLinkage();
-        this.viewCart.checkModuleLinkage();
-        this.viewOrders.checkModuleLinkage();
-        this.viewPopup.checkModuleLinkage();
-
         // Load data (JSON defaults + this browser's changes) into local dataBase{}
         this.getUpdateLocalDataBase();
 
@@ -113,40 +72,22 @@ export class Controller {
 
         // Assign to sessionIdNumber a userId of the first user object/document from DB (usersData[0].userId)
         sessionIdNumber = dataBase.usersData[0].userId;
-        console.log("Assigned to [*** sessionIdNumber ***]: ", sessionIdNumber);
 
         // Assign to sessionIdUser a first object/document from DB (usersData[0])
         sessionIdUser = dataBase.usersData[0];
-        console.log("[*** sessionIdUser ***] initiated: ", sessionIdUser);
 
         // Assign to sessionIdCustomer an object/document associated with sesstionIdUser (by userId)
         sessionIdCustomer = this.getSessionIdCustomerData();
-        console.log(
-            "[*** sessionIdCustomer ***] initiated: ",
-            sessionIdCustomer
-        );
 
         // GET VALUES TO CURRENT SESSION VARIABLES
         // 1. Set "sessionIdCartItems" by sesstion's userId (sessionIdNumber):
         sessionIdCartItems = this.getCartItemsByUserID(sessionIdNumber);
-        console.log(
-            `[*** sessionIdCartItems ***] for User ID ${sessionIdNumber}: `,
-            sessionIdCartItems
-        );
 
         // 2. Set "sessionIdOrders" by sesstion's userId (sessionIdNumber):
         sessionIdOrders = this.getOrdersByUserID(sessionIdNumber);
-        console.log(
-            `[*** sessionIdOrders ***] for User ID ${sessionIdNumber}: `,
-            sessionIdOrders
-        );
 
         // 3. Set "sessionIdCartDetails":
         sessionIdCartDetails = this.getSessionIdCartDetails();
-        console.log(
-            `[*** sessionIdCartDetails ***] for User ID ${sessionIdNumber}: `,
-            sessionIdCartDetails
-        );
 
         // Left Container - Render product items
         this.renderProductItemsList(dataBase.productItems);
@@ -155,13 +96,6 @@ export class Controller {
         this.renderCartAndOrdersSummary(sessionIdCartItems, sessionIdOrders);
 
         this.attachEventListenrs();
-    };
-
-    renderSpinner = () => {
-        const spinner = this.viewProducts.createSpinner();
-
-        this.clearContainerLeft();
-        this.containerLeftNode.appendChild(spinner);
     };
 
     // Generate unique ID
@@ -294,8 +228,6 @@ export class Controller {
         const filteredArray = array.filter(
             (object) => object.itemId === itemId
         );
-        // TEST-TBS - REMOVE FOR PROD
-        console.log("[*** filteredArray ***]: ", filteredArray);
         if (filteredArray.length === 0) {
             return null;
         }
@@ -303,8 +235,6 @@ export class Controller {
     };
 
     callToUpdateCartPriceVariable = () => {
-        // TEST-TBD
-        console.log("Received command to call for Price Variable update");
         this.updateCartPriceVariable(
             sessionIdCartItems,
             sessionIdCartPrice,
@@ -323,21 +253,6 @@ export class Controller {
         let newItemsPrice = 0;
         let newHandlingFee = 0;
 
-        // TO-DO: CHECK, if it is required here. Delete for now:
-        // console.log(
-        //     "MODEL - [*** sessionIdCartItems ***]: ",
-        //     sessionIdCartItems
-        // );
-        // console.log(
-        //     "MODEL - [*** sessionIdCartPrice ***]: ",
-        //     sessionIdCartPrice
-        // );
-        // console.log(
-        //     "MODEL - [*** dataBase.productItems ***]: ",
-        //     dataBase.productItems
-        // );
-        // console.log("MODEL - [*** sessionIdCustome ***]: ", sessionIdCustomer);
-
         for (const item of sessionIdCartItems) {
             newItemsPrice +=
                 item.qty * this.getPriceByProductId(productItems, item.itemId);
@@ -348,9 +263,6 @@ export class Controller {
         sessionIdCartPrice.priceItems = newItemsPrice;
         sessionIdCartPrice.priceHandling = newHandlingFee;
         sessionIdCartPrice.priceTotal = newItemsPrice + newHandlingFee;
-
-        console.log("new sessionIdCartPrice: ", sessionIdCartPrice);
-        console.log("for sessionIdCartItems: ", sessionIdCartItems);
 
         return sessionIdCartPrice;
     };
@@ -402,10 +314,6 @@ export class Controller {
         const ordersHistory =
             this.viewOrders.createOrdersHistorySummary(sessionIdOrders);
 
-        // TEST-TBS - REMOVE IN PROD
-        // console.log("cartSummaryNoTotal: ", cartItems);
-        // console.log("ordersHistorySummary: ", ordersHistory);
-
         cartAndOrdersSummary.appendChild(cartItems);
         cartAndOrdersSummary.appendChild(ordersHistory);
 
@@ -424,9 +332,6 @@ export class Controller {
         );
 
         cartSummaryWrapper.appendChild(cartSummary);
-
-        // TEST-TBS - REMOVE IN PROD
-        // console.log("cart Summary with Total: ", cartSummaryWrapper);
 
         this.clearContainerRight();
         this.containerRightNode.appendChild(cartSummaryWrapper);
@@ -581,14 +486,11 @@ export class Controller {
     // "< Back to Products" button
     handleGotoProductsBtn = () => {
         this.renderProductItemsList(dataBase.productItems);
-        // TO-DO: CHECK, if it is required here. Delete for now:
         this.renderCartAndOrdersSummary(sessionIdCartItems, sessionIdOrders);
     };
 
     // "Add to Cart" button at detailed product card (page)
     handleAddToCartBtn = (element) => {
-        // TEST-TBS REMOVE IN PROD
-        console.log(`TO-DO: Add product with ID ${element.id} to cart.`);
         // Get product/object ID (itemId) from DOM element ID (string)
         const itemId = this.getProdIdFromElementId(element.id);
 
@@ -609,8 +511,6 @@ export class Controller {
 
     // "Go to Cart" button at right panel or checkout panel
     handleGotoCartBtn = () => {
-        // TEST-TBS REMOVE IN PROD
-        console.log("Received command to display CART.");
         this.updateCartPriceVariable(
             sessionIdCartItems,
             sessionIdCartPrice,
@@ -684,16 +584,12 @@ export class Controller {
 
     // "Proceed to checkout" button at right panel
     handleProceedToCheckoutBtn = () => {
-        console.log("Received command PROCEED TO CHECKOUT");
         this.renderCheckOutPanel();
         this.renderCheckOutPricePanel();
     };
 
     // Product card as "button" at main page
     handleProductItem = (element) => {
-        // TEST-TBS REMOVE IN PROD
-        console.log("Display CARD for product ID: ", element.id);
-
         const productIdToDisplay = this.getProdIdFromElementId(element.id);
         const productToDisplay = this.getProductObjectById(productIdToDisplay);
         this.renderProductCard(productToDisplay);
@@ -701,25 +597,18 @@ export class Controller {
 
     // Display Order By Order Number
     handleDisplayOrder = (orderNumber) => {
-        console.log("Received command DISPLAY ORDER:", orderNumber);
-
         // Get "orderDetailsToDisplay" by orderNumber:
         const orderDetailsToDisplay =
             this.getOrderDetailsToDisplay(orderNumber);
-        console.log("orderDetailsToDisplay: ", orderDetailsToDisplay);
 
         // Get "orderItemsToDisplay" by orderNumber:
         const orderItemsToDisplay = this.getOrderItemsToDisplay(orderNumber);
-        console.log("orderItemsToDisplay: ", orderItemsToDisplay);
 
         this.renderOrderPanel(orderDetailsToDisplay, orderItemsToDisplay);
         this.renderOrderPricePanel(orderDetailsToDisplay);
     };
 
     handleDisplayHistoricalOrder = (element) => {
-        // TEST-TBS REMOVE IN PROD
-        console.log("Display ORDER with ID: ", element.id);
-
         const orderNumber = this.getProdIdFromElementId(element.id);
 
         this.handleDisplayOrder(orderNumber);
@@ -727,13 +616,6 @@ export class Controller {
 
     handleQtyChangeBtn = (elementDOM, adder) => {
         const itemId = this.getProdIdFromElementId(elementDOM.id);
-        // TEST-TBS REMOVE IN PROD
-        console.log(
-            "Function: 'handleQtyChangeBtn()': update QTY of prod ID: ",
-            elementDOM.id
-        );
-        console.log("'sessionIdCartItems': ", sessionIdCartItems);
-        console.log("itemId: ", itemId);
 
         // product/object to update:
         const productToUpdate = JSON.parse(
@@ -743,7 +625,6 @@ export class Controller {
         );
 
         if (!productToUpdate) {
-            console.log("Product/object not found");
             return;
         }
 
@@ -775,14 +656,7 @@ export class Controller {
             if (sessionIdCartDetails.paymentMethod !== selectedRadioId) {
                 // Compare with current value
                 sessionIdCartDetails.paymentMethod = selectedRadioId; // Update if different
-                console.log(`Updated paymentMethod to ${selectedRadioId}`);
-            } else {
-                console.log("paymentMethod is the same. No update needed.");
             }
-        } else {
-            console.log(
-                "No radio button selected. Cannot update paymentMethod."
-            );
         }
     };
 
@@ -827,11 +701,6 @@ export class Controller {
 
     // Update product QTY in CART in 2 locations: price and selector
     handleViewOfPartQty = (itemId, newQty) => {
-        // TEST-TBS REMOVE IN PROD
-        console.log("Got comand to update product qty with:");
-        console.log("Product ID: ", itemId);
-        console.log("New QTY: ", newQty);
-
         const productObject = this.getProductObjectById(itemId);
         this.viewCart.updatePartQuantity(productObject, newQty);
     };
@@ -844,7 +713,6 @@ export class Controller {
     // *** POPUP SECTION FUNCTIONS ***
     activatePopupWelcomeDisclaimer = () => {
         // Clear Popup Content
-        // console.log("Got comand to ACTIVATE WELCOME DISCLAIMER");
         this.popupContentNode.innerHTML = "";
         const newContent = this.viewPopup.createPopupMessage(
             welcomeDisclaimer,
@@ -856,7 +724,6 @@ export class Controller {
 
     activatePopupMessage = (customMessage) => {
         // Clear Popup Content
-        console.log("Got comand to ACTIVATE CUSTOM MESSAGE");
         this.popupContentNode.innerHTML = "";
         const newContent = this.viewPopup.createPopupMessage(customMessage);
         this.popupContentNode.appendChild(newContent);
@@ -865,7 +732,6 @@ export class Controller {
 
     activatePopupUpdateAddress = () => {
         // Clear Popup Content
-        console.log("Got comand to ACTIVATE POPUP");
         this.popupContentNode.innerHTML = "";
         const newAddress =
             this.viewPopup.createPopupUpdateAddress(sessionIdCartDetails);
@@ -875,7 +741,6 @@ export class Controller {
 
     activatePopupUpdatePaymentMethod = () => {
         // Clear Popup Content
-        console.log("Got comand to ACTIVATE POPUP");
         this.popupContentNode.innerHTML = "";
         this.popupContentNode.appendChild(
             this.viewPopup.createPopupUpdatePaymentMethod(paymentMethods)
@@ -902,10 +767,8 @@ export class Controller {
         });
 
         if (selectedRadioId) {
-            console.log("Selected radio button ID: ", selectedRadioId);
             return selectedRadioId;
         } else {
-            console.log("No radio button selected!");
             return null;
         }
     };
@@ -970,7 +833,6 @@ export class Controller {
             "address-wrapper"
         );
         if (updateAddress) {
-            console.log("Got command to UPDATE ADDRESS");
             this.activatePopupUpdateAddress();
         }
 
@@ -980,7 +842,6 @@ export class Controller {
             "payment-method-wrapper"
         );
         if (updatePaymentMethod) {
-            console.log("Got command to UPDATE PAYMENT METHOD");
             this.activatePopupUpdatePaymentMethod();
         }
 
@@ -990,15 +851,12 @@ export class Controller {
             "checkout-cart-wrapper"
         );
         if (updateCheckoutCart) {
-            console.log("Got command to UPDATE CHECKOUT CART ITEMS");
             this.handleGotoCartBtn();
         }
     };
 
     handleButtonsClickRight = (event) => {
         const target = event.target;
-        // console.log("clicked element with class: ", target.classList);
-        // console.log("clicked element with ID: ", target.id);
 
         // Product card as "button" at right panel
         if (target.classList.contains("cart-link-btn")) {
@@ -1012,8 +870,6 @@ export class Controller {
 
         // "Go to cart" button at right panel
         const goToCartBtn = this.findAncestorByClass(target, "cart-goto-btn");
-        // Alternative command:
-        // const goToCartBtn = target.closest(".cart-goto-btn");
         if (goToCartBtn) {
             this.handleGotoCartBtn();
         }
@@ -1033,7 +889,6 @@ export class Controller {
             "place-order-btn"
         );
         if (placeOrderBtn) {
-            console.log("Received PLACE ORDER command.");
             this.handleOrderPlacement();
         }
     };
@@ -1043,7 +898,6 @@ export class Controller {
 
         // Update button in Update Address section
         if (target.id === "agreeBtn") {
-            // console.log("clicked element with class: ", target.classList);
             this.togglePopup();
         }
 
@@ -1060,20 +914,13 @@ export class Controller {
 
         // Update Address Button
         if (target.id === "updateAddressBtn") {
-            console.log("clicked element with class: ", target.classList);
-
             this.togglePopup();
             this.activatePopupMessage(errorInsufficientPermission);
         }
 
         // Update Payment Method Button
         if (target.id === "updatePaymentMethodBtn") {
-            console.log("clicked element with class: ", target.classList);
             this.updatePaymentMethodInSession();
-            console.log(
-                "Check if sessionIdCartDetails updated: ",
-                sessionIdCartDetails
-            );
             this.renderCheckOutPanel();
             this.togglePopup();
         }

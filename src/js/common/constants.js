@@ -1,24 +1,8 @@
-export const integerNames = [
-    "custHandlingFee",
-    "qty",
-    "orderPriceHandling",
-    "orderPriceItems",
-    "orderPriceTotal",
-    "itemPrice",
-    "itemQty",
-];
-
 export const paymentMethods = {
     wire: "C.I.A. Wire transfer.",
     card: "C.I.A. Company credit card.",
     net30: "Net30. Pay within 30 calendar days.",
 };
-
-// TEST-TBS: REMOVE FOR PROD
-export const messageArrayTest = [
-    "This is TEST",
-    "TEST-TEST-TEST-TEST-TEST-TEST-TEST-TEST",
-];
 
 export const welcomeDisclaimer = [
     "Dear Guest,",

@@ -2,9 +2,6 @@ export class ViewOrders {
     constructor(controller) {
         this.controller = controller;
     }
-    checkModuleLinkage = () => {
-        console.log("HELLO, ViewOrders is connected!");
-    };
 
     // Right Container - Create Orders History Title
     createOrdersHistoryTitle = () => {

@@ -1,15 +1,9 @@
-// import iconAddOrder from "../../other_assets/icon-add-order.png";
-// import iconCart from "../../other_assets/icon-cart.png";
-// import iconCc from "../../other_assets/icon-cc.png";
 import iconOrder from "../../other_assets/icon-order.png";
 
 export class ViewCart {
     constructor(controller) {
         this.controller = controller;
     }
-    checkModuleLinkage = () => {
-        console.log("HELLO, ViewCart is connected!");
-    };
 
     // Right Container - Create Cart Title
     createCartSummaryTitle = () => {
@@ -41,24 +35,13 @@ export class ViewCart {
             wrapper.appendChild(emptyCartMessage);
         } else {
             // Right Container - Render Cart Icons
-            // console.log("Action: Right Container - Render Cart Icons");
             for (const productObject of sessionIdCart) {
-                // TEST-TBS - REMOVE IN PROD
-                // console.log("productObject: ", productObject);
-                // console.log("productObject.itemId: ", productObject.itemId);
-
                 const productImage = this.controller.getImageByProductId(
                     productObject.itemId
                 );
 
-                // FOR TEST-TBS
-                // console.log("productImage: ", productImage);
-
                 const imageURL =
                     this.controller.getUrlByNameLocal(productImage);
-
-                // FOR TEST-TBS
-                // console.log("imageURL: ", imageURL);
 
                 const cartItem = this.createCartItemButton(
                     imageURL,
@@ -147,9 +130,6 @@ export class ViewCart {
         const button = this.createGoToCartButton();
         cartSummaryBlock.appendChild(button);
 
-        // TEST-TBS - REMOVE FO PROD
-        // console.log("cartSummaryBlock: ", cartSummaryBlock);
-
         return cartSummaryBlock;
     };
 
@@ -171,9 +151,6 @@ export class ViewCart {
         cartSummaryBlock.appendChild(cartProductItemsBlock);
         cartSummaryBlock.appendChild(cartTotalAmount);
         cartSummaryBlock.appendChild(button);
-
-        // TEST-TBS - REMOVE FOR PROD
-        // console.log("cartSummaryBlock: ", cartSummaryBlock);
 
         return cartSummaryBlock;
     };
@@ -322,8 +299,6 @@ export class ViewCart {
         productCardMain.appendChild(cardImageWrapper);
         productCardMain.appendChild(cardSummaryWrapper);
 
-        // console.log("productCardMain: ", productCardMain);
-
         return productCardMain;
     };
 
@@ -344,15 +319,9 @@ export class ViewCart {
         cartItemsWrapper.classList = "cart-items-wrapper";
 
         for (const productItem of sessionCart) {
-            // console.log(
-            //     "productItem to pass to getProductObjectById() function: ",
-            //     productItem
-            // );
-            // console.log("productItem.itemID: ", productItem.itemId);
             const productData = this.controller.getProductObjectById(
                 productItem.itemId
             );
-            // console.log("productData: ", productData);
 
             // Third argument ("cart-item") is a classList to pass to 'div' element
             // Fourth argument ("true") is to create an "update" feature
