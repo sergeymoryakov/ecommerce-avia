@@ -22,7 +22,13 @@ export class ViewProducts {
 
         const contentName = document.createElement("h2");
         contentName.classList = "product-item__content_desc";
-        contentName.textContent = productObject.itemName;
+
+        // A real button, so the card also opens with Tab + Enter
+        // (the click travels up to the card, see handleButtonsClickLeft)
+        const openBtn = document.createElement("button");
+        openBtn.classList = "product-item__open-btn";
+        openBtn.textContent = productObject.itemName;
+        contentName.appendChild(openBtn);
 
         const partNumber = document.createElement("p");
         partNumber.classList = "product-item__content_part-number";

@@ -475,10 +475,17 @@ export class Controller {
         return currentElement;
     };
 
+    // After a screen change the clicked button is gone: move keyboard focus
+    // to the new screen, so Tab continues from its top
+    focusContainerLeft = () => {
+        this.containerLeftNode.focus({ preventScroll: true });
+    };
+
     // "< Back to Products" button
     handleGotoProductsBtn = () => {
         this.renderProductItemsList(dataBase.productItems);
         this.renderCartAndOrdersSummary(sessionIdCartItems, sessionIdOrders);
+        this.focusContainerLeft();
     };
 
     // "Add to Cart" button at detailed product card (page)
@@ -511,6 +518,7 @@ export class Controller {
         );
         this.renderCartSummary(sessionIdCartItems);
         this.renderCartSummaryWithPrice(sessionIdCartItems, sessionIdCartPrice);
+        this.focusContainerLeft();
     };
 
     // Handle Order Placement
@@ -578,6 +586,7 @@ export class Controller {
     handleProceedToCheckoutBtn = () => {
         this.renderCheckOutPanel();
         this.renderCheckOutPricePanel();
+        this.focusContainerLeft();
     };
 
     // Product card as "button" at main page
@@ -585,6 +594,7 @@ export class Controller {
         const productIdToDisplay = this.getProdIdFromElementId(element.id);
         const productToDisplay = this.getProductObjectById(productIdToDisplay);
         this.renderProductCard(productToDisplay);
+        this.focusContainerLeft();
     };
 
     // Display Order By Order Number
@@ -598,6 +608,7 @@ export class Controller {
 
         this.renderOrderPanel(orderDetailsToDisplay, orderItemsToDisplay);
         this.renderOrderPricePanel(orderDetailsToDisplay);
+        this.focusContainerLeft();
     };
 
     handleDisplayHistoricalOrder = (element) => {

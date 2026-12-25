@@ -29,6 +29,17 @@ html {
     }
 }
 
+/* Keyboard focus: clear outline (not shown for mouse clicks) */
+:focus-visible {
+    outline: 3px solid var(--clr-green);
+    outline-offset: 2px;
+}
+
+/* Areas that get focus only from code need no outline */
+[tabindex="-1"]:focus-visible {
+    outline: none;
+}
+
 .shop-header {
     margin: 0 auto;
     padding: 0 1rem;
