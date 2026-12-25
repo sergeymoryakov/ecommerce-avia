@@ -1,6 +1,6 @@
 # ARCHITECTURE: ecommerce-avia (Aviation Marketplace)
 
-How the app is built on branch `upgrade-2026`, as of 2026-12-25 (end of stage 4).
+How the app is built, as of 2026-12-25 (version live since that day).
 The old version (Parcel + Firebase, review and test results of 2026-12-14) is described in this file's git history: `git show 14abc4d8:ARCHITECTURE.md`.
 
 ## At a glance
@@ -9,11 +9,11 @@ The old version (Parcel + Firebase, review and test results of 2026-12-14) is de
 | --- | --- |
 | What | Demo B2B shop for aviation parts + a local product editor (admin page) |
 | GitHub | <https://github.com/sergeymoryakov/ecommerce-avia> (public) |
-| Live | <https://sergeymoryakov.github.io/ecommerce-avia/> (still the old version until stage 5) |
+| Live | <https://sergeymoryakov.github.io/ecommerce-avia/> |
 | Stack | HTML, CSS, plain JavaScript (ES modules), Vite 8 (only dependency) |
 | Backend | None. Default data = JSON files; visitor changes = browser `localStorage` |
-| Build | `npm run build` → `dist/` (about 1.3 MB with photos); from stage 5 → `docs/` |
-| Deploy | GitHub Pages from `main`, folder `/docs` |
+| Build | `npm run build` → `docs/` (about 1.3 MB with photos; the folder is emptied on every build) |
+| Deploy | GitHub Pages from `main`, folder `/docs`: build, commit, push `main` |
 
 ## Folder structure
 
@@ -39,7 +39,7 @@ ecommerce-avia/
 │   └── other_assets/         # favicon, icons
 ├── data-export/              # Firestore export 2026-12-14 (backup, not used by the app)
 ├── screenshots/              # README pictures
-└── docs/                     # the live site; old Parcel builds until stage 5
+└── docs/                     # the live site (Vite build output; never edit by hand)
 ```
 
 ## How the shop runs
