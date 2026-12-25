@@ -128,8 +128,10 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 
 ## Stage 4: Cleanup, accessibility, docs (Session D)
 
-- [ ] **4.1** `git rm` (stays in history): `src/drafts/`, `src/data/backup.js`, `src/data/master-data.js`, the 4 empty `model-*.js` classes, the dead `deleteObjectFromArrayByDocId`. (Duplicate `updateDoc` import: already fixed in stage 1, it broke the Vite build.) List shown first, ask before each.
+- [x] **4.1** `git rm` (stays in history): `src/drafts/`, `src/data/backup.js`, `src/data/master-data.js`, the 4 empty `model-*.js` classes, the dead `deleteObjectFromArrayByDocId`. (Duplicate `updateDoc` import: already fixed in stage 1, it broke the Vite build.) List shown first, ask before each.
+  - Done 2026-12-25 (Session D). `src/drafts/` also held 22 git-ignored files (old admin code, 2023 backups; not in git history): moved to `_to_delete/ecommerce-avia-drafts-untracked/`. `model-user.js` was not empty: its one used function (find the customer) is now in `controller.js`.
 - [ ] **4.2** Remove "TEST-TBS" `console.log` lines and commented-out code blocks; unused spinner (`renderSpinner`, `createSpinner`, `spinner.css`); `integerNames` in `constants.js` if unused.
+  - Code part done 2026-12-25: test logs, commented-out JS and CSS, spinner code, `integerNames`, `messageArrayTest` removed. Built CSS byte-identical after the comment cleanup; automated click-through (375 + 1280 px) passed. Open: delete the now unused `src/css/spinner.css` (ask).
 - [ ] **4.3** Accessibility: `alt` = product name on every photo; product cards reachable by keyboard (real `<button>` or `tabindex` + Enter); visible focus style; popup closable with Esc; contrast check; one `<h1>`.
 - [ ] **4.4** Mobile check of every screen (product list, card, cart, checkout, order, popup, admin) at 375 px.
 - [ ] **4.5** Docs: rewrite `README.md` (what, how to run, live link, "learning project" note, screenshot); one license (MIT or ISC: Sergey decides); update `ARCHITECTURE.md` and `CLAUDE.md` to the new structure.
@@ -163,3 +165,4 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - 2026-12-25: Session C started: 3.1 + 3.2 done, 3 code commits on `upgrade-2026` (local, not pushed). Next: Sergey tests the admin, then 3.3 (Export + Reset buttons), 3.4 (links).
 - 2026-12-25 (later): Sergey tested 3.2: OK. 3.3 + 3.4 + order price fix done (local commits, not pushed). Next: Sergey's short test, 3.5 (README note in `ecommerce-admin`), push as backup, then Session D (stage 4).
 - 2026-12-25 (evening): Stage 3 done (3.5 + Sergey's tests). `upgrade-2026` pushed as backup after a gitleaks check (no leaks). Next: Session D, stage 4.1.
+- 2026-12-25 (night): Session D started: 4.1 done, 4.2 done except deleting `spinner.css`. Local commits, not pushed. Next: 4.3 (accessibility).
