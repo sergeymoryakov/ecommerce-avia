@@ -108,13 +108,13 @@ export class ViewPopup {
         return popupAddress;
     };
 
-    createPopupUpdatePaymentMethod = (paymentMethods) => {
+    createPopupUpdatePaymentMethod = (paymentMethods, currentMethod) => {
         // Create the main wrapper div
         const popupPaymentMethod = document.createElement("div");
         popupPaymentMethod.classList.add("popup-payment-method");
 
         // Use Object.entries to iterate over paymentMethods object
-        Object.entries(paymentMethods).forEach(([key, value], index) => {
+        Object.entries(paymentMethods).forEach(([key, value]) => {
             const radioDiv = document.createElement("div");
 
             const input = document.createElement("input");
@@ -123,10 +123,8 @@ export class ViewPopup {
             input.setAttribute("id", key);
             input.setAttribute("value", value);
 
-            // If this is the first radio button, set it to be checked by default
-            if (index === 0) {
-                input.checked = true;
-            }
+            // Start on the method that is used now
+            input.checked = key === currentMethod;
 
             const label = document.createElement("label");
             label.setAttribute("for", key);

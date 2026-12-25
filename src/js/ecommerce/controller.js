@@ -742,7 +742,10 @@ export class Controller {
 
     activatePopupUpdatePaymentMethod = () => {
         this.openPopup(
-            this.viewPopup.createPopupUpdatePaymentMethod(paymentMethods),
+            this.viewPopup.createPopupUpdatePaymentMethod(
+                paymentMethods,
+                sessionIdCartDetails.paymentMethod
+            ),
             "Update payment method"
         );
     };
@@ -864,30 +867,19 @@ export class Controller {
             return;
         }
 
-        // "Update" button for Bill-to-Address at checkout
-        const updateAddress = this.findAncestorByClass(
-            target,
-            "address-wrapper"
-        );
-        if (updateAddress) {
+        // "Update" buttons at checkout (a placed order has none, so it
+        // doesn't react to clicks)
+        if (target.closest(".address-wrapper .update-btn")) {
             this.activatePopupUpdateAddress();
+            return;
         }
 
-        // "Update" button for Payment Method at checkout
-        const updatePaymentMethod = this.findAncestorByClass(
-            target,
-            "payment-method-wrapper"
-        );
-        if (updatePaymentMethod) {
+        if (target.closest(".payment-method-wrapper .update-btn")) {
             this.activatePopupUpdatePaymentMethod();
+            return;
         }
 
-        // "Update" button for Cart Items at checkout
-        const updateCheckoutCart = this.findAncestorByClass(
-            target,
-            "checkout-cart-wrapper"
-        );
-        if (updateCheckoutCart) {
+        if (target.closest(".checkout-cart-wrapper .update-btn")) {
             this.handleGotoCartBtn();
         }
     };
