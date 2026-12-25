@@ -14,6 +14,7 @@
     --clr-background: #ededed;
     --clr-white: #ffffff;
     --clr-green: #12805d;
+    --footer-height: 2.5rem;
 }
 
 html {
@@ -33,7 +34,7 @@ html {
     margin: 0 auto;
     padding: 1em 0;
     max-width: 1400px;
-    height: 100svh;
+    height: calc(100svh - var(--footer-height));
     background-color: #ededed;
     color: var(--clr-dark);
     display: flex;
@@ -49,6 +50,18 @@ html {
 .container-right {
     padding: 0 1em 1em 1em;
     /* border-bottom: 2px solid var(--clr-dark); */
+}
+
+.shop-footer {
+    height: var(--footer-height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shop-footer a {
+    padding: 0.5em;
+    color: var(--clr-dark);
 }
 
 @media (min-width: 576px) {
