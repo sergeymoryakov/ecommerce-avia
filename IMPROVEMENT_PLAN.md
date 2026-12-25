@@ -146,10 +146,11 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 
 ## Stage 5: Publish (Session D)
 
-- [ ] **5.1** `vite.config.js`: output to `docs/` with `emptyOutDir: true`. Build. This replaces the 413 old build files in `/docs` (ask before committing; they stay in history).
-- [ ] **5.2** Pre-push checks: `gitleaks` (redacted) on the branch, no secret-type files staged, `.gitignore` OK. Report.
-- [ ] **5.3** Merge `upgrade-2026` → `main`, push (ask). GitHub Pages redeploys in ~1 min.
-- [ ] **5.4** Live checks: <https://sergeymoryakov.github.io/ecommerce-avia/> and `/admin.html` at both widths; photos; cart → order flow; no requests to Firebase; portfolio card #1 shows the site.
+- [x] **5.1** `vite.config.js`: output to `docs/` with `emptyOutDir: true`. Build. This replaces the 413 old build files in `/docs` (ask before committing; they stay in history).
+- [x] **5.2** Pre-push checks: `gitleaks` (redacted) on the branch, no secret-type files staged, `.gitignore` OK. Report.
+- [x] **5.3** Merge `upgrade-2026` → `main`, push (ask). GitHub Pages redeploys in ~1 min.
+- [x] **5.4** Live checks: <https://sergeymoryakov.github.io/ecommerce-avia/> and `/admin.html` at both widths; photos; cart → order flow; no requests to Firebase; portfolio card #1 shows the site.
+  - 5.1–5.4 done 2026-12-25: published with commit `12a0ae44` (old live version: `0c9fc0b8`). `docs/` 472 MB → 1.3 MB. Live tests: 154 checks passed at 375 + 1280 px (shop, admin, order flow, keyboard, axe-core); servers contacted: only github.io + Google Fonts.
 - [ ] **5.5** Firebase: set Firestore rules to deny everything (`allow read, write: if false;`). Keep the Firebase project for phase 2 (decide then whether to reuse or delete it). Old builds in git history contain the public web key: harmless once rules deny everything; also tick off the to-do "restrict API keys".
 - [ ] **5.6** Sergey on github.com: archive `ecommerce-admin`; check the pinned repo/portfolio texts.
 - [ ] **5.7** Update `docs/phase-2-triage.md` (B1 = done, how), `docs/local-inventory.md`, `PROJECT_CONTEXT.md`; then continue the triage at B2.
@@ -175,3 +176,4 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - 2026-12-25 (night, later): 4.2 + 4.3 done (local commits, not pushed). Next: Sergey tries the keyboard, then 4.4 (mobile check).
 - 2026-12-25 (night, later): 4.4 done (local commits, not pushed). Next: Sergey tries it on phone width, decides on the 2 small bugs under 4.4, then 4.5 (docs) + 4.6 (`.gitignore`).
 - 2026-12-25 (night, later): 2 old bugs fixed (payment preselection, clicks on placed orders), 4.5 + 4.6 done (local commits, not pushed). Next: Sergey's final test, push as backup, then stage 5 (publish).
+- 2026-12-25 (night, later): Session D: 5.1–5.4 done, **new shop is live**. Next: Sergey closes the Firestore rules (5.5) and archives `ecommerce-admin` (5.6), then 5.7 (workspace notes).
