@@ -141,8 +141,8 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - [x] **4.5** Docs: rewrite `README.md` (what, how to run, live link, "learning project" note, screenshot); one license (MIT or ISC: Sergey decides); update `ARCHITECTURE.md` and `CLAUDE.md` to the new structure.
   - Done 2026-12-25: README rewritten with 2 screenshots (`screenshots/`), `ARCHITECTURE.md` rewritten (old one: `git show 14abc4d8:ARCHITECTURE.md`), `CLAUDE.md` updated. License: MIT in both places already.
 - [x] **4.6** `.gitignore`: add secret-type patterns (`.env*`, `*.pem`, `*.key`, `*.p12`, `id_rsa*`, `credentials*`, `secrets*`, `*token*`); none are listed today.
-- [ ] **Tests:** full click-through with keyboard only; full click-through at 375 px and 1280 px; console clean; `npm run build` size report (expect ≈ 1.5 MB incl. photos, vs 472 MB `/docs` today).
-  - Claude's part done 2026-12-25: 152 automated checks passed (order by keyboard only, click-through at 375 + 1280 px, 0 axe-core issues, no console errors); built site 1.3 MB; `npm audit` 0. Open: Sergey's final click-through.
+- [x] **Tests:** full click-through with keyboard only; full click-through at 375 px and 1280 px; console clean; `npm run build` size report (expect ≈ 1.5 MB incl. photos, vs 472 MB `/docs` today).
+  - Claude's part done 2026-12-25: 152 automated checks passed (order by keyboard only, click-through at 375 + 1280 px, 0 axe-core issues, no console errors); built site 1.3 MB; `npm audit` 0. Sergey's final test: OK.
 
 ## Stage 5: Publish (Session D)
 
