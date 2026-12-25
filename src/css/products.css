@@ -59,7 +59,7 @@
 
 .product-item__content_part-number {
     margin-top: 0.5em;
-    font-size: 0.8rem;
+    font-size: max(0.8rem, 12px);
     color: var(--clr-grey);
 }
 
@@ -147,7 +147,7 @@
 
 .product-card__support-txt {
     margin: 0.5em 0 0.3em;
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
 }
 
 .product-card__add-to-cart-btn {

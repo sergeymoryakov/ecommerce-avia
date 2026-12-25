@@ -40,6 +40,23 @@ html {
     outline: none;
 }
 
+/* First Tab stop: hidden until it gets keyboard focus */
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1;
+    padding: 0.5rem 1rem;
+    color: var(--clr-white);
+    background-color: var(--clr-black);
+    border-radius: 0.5rem;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
 .shop-header {
     margin: 0 auto;
     padding: 0 1rem;
@@ -64,16 +81,23 @@ html {
     background-color: #ededed;
     color: var(--clr-dark);
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
 }
 
 .container-left {
+    flex: 1;
+    min-height: 0;
     padding: 0 1em;
     overflow: auto;
 }
 
+/* Phone: cart panel on top; never takes the whole screen */
 .container-right {
+    order: -1;
+    flex-shrink: 0;
+    max-height: 60%;
     padding: 0 1em 1em 1em;
+    overflow-y: auto;
 }
 
 .shop-footer {
@@ -100,7 +124,22 @@ html {
     }
 
     .container-right {
+        order: 0;
         flex: 1;
+        max-height: none;
         border: none;
+    }
+}
+
+/* PHONE: finger-size buttons (44 px) */
+@media (max-width: 575.98px) {
+    .goto-products-btn,
+    .goto-cart-btn,
+    .order-number-btn,
+    .product-item__content_price-btn,
+    .cart-element__qty-mod_deduct-btn,
+    .cart-element__qty-mod_add-btn {
+        min-width: 44px;
+        min-height: 44px;
     }
 }

@@ -52,6 +52,20 @@
     }
 }
 
+/* Phone: one row to swipe sideways, so the panel keeps its height */
+@media (max-width: 575.98px) {
+    .cart-links-wrapper {
+        padding: 5px; /* room for the focus outline */
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .cart-link-btn {
+        flex: none;
+        width: 72px;
+    }
+}
+
 .cart-link-btn:hover {
     border: 1px solid var(--clr-black);
 }
@@ -64,7 +78,7 @@
 }
 
 .cart-total-amount {
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
 }
 
 .cart-checkout-btn-wrapper,
@@ -181,7 +195,7 @@
 }
 
 .cart-item__support-txt {
-    font-size: 0.75rem;
+    font-size: max(0.75rem, 12px);
 }
 
 .cart-element__qty-mod_deduct-btn,

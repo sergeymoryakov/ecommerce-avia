@@ -12,6 +12,20 @@
     gap: 1em;
 }
 
+/* Phone: one row to swipe sideways (see cart.css) */
+@media (max-width: 575.98px) {
+    .orders-list {
+        margin-top: 0.5em;
+        padding: 5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .order-number-btn {
+        flex: none;
+    }
+}
+
 .order-number-btn {
     font-family: inherit;
     border: none;

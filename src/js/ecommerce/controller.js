@@ -311,6 +311,10 @@ export class Controller {
 
         this.clearContainerRight();
         this.containerRightNode.appendChild(cartAndOrdersSummary);
+
+        // Phone: the cart is one sideways row; show its newest product
+        const cartRow = cartItems.querySelector(".cart-links-wrapper");
+        cartRow.scrollLeft = cartRow.scrollWidth;
     };
 
     // Right Container - Render Cart (with price)
@@ -478,6 +482,7 @@ export class Controller {
     // After a screen change the clicked button is gone: move keyboard focus
     // to the new screen, so Tab continues from its top
     focusContainerLeft = () => {
+        this.containerLeftNode.scrollTop = 0;
         this.containerLeftNode.focus({ preventScroll: true });
     };
 
@@ -751,16 +756,17 @@ export class Controller {
         this.bodyNode.classList.add(BODY_FIXED_CLASSNAME);
         this.containerPupupNode.classList.add(POPUP_OPEN_CLASSNAME);
 
-        this.setPageInert(true);
+        this.setPopupActive(true);
         this.popupContentNode.focus();
     };
 
     closePopup = () => {
         this.bodyNode.classList.remove(BODY_FIXED_CLASSNAME);
         this.containerPupupNode.classList.remove(POPUP_OPEN_CLASSNAME);
-        this.setPageInert(false);
+        this.setPopupActive(false);
 
         // Back to the button that opened the popup, if it still exists
+        // (after the welcome popup: to the top of the page)
         if (this.focusBeforePopup?.isConnected) {
             this.focusBeforePopup.focus();
         } else {
@@ -768,10 +774,12 @@ export class Controller {
         }
     };
 
-    // "inert" = the page behind the popup can't be clicked or reached with Tab
-    setPageInert = (isInert) => {
+    // "inert" = can't be clicked or reached with Tab. Popup open: the page
+    // behind it is inert; popup closed: the popup itself is.
+    setPopupActive = (isActive) => {
         for (const node of this.bodyNode.children) {
-            if (node !== this.containerPupupNode) node.inert = isInert;
+            node.inert =
+                node === this.containerPupupNode ? !isActive : isActive;
         }
     };
 
