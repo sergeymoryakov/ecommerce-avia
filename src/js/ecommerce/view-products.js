@@ -20,7 +20,7 @@ export class ViewProducts {
         const contentDiv = document.createElement("div");
         contentDiv.classList = "product-item__content";
 
-        const contentName = document.createElement("h3");
+        const contentName = document.createElement("h2");
         contentName.classList = "product-item__content_desc";
         contentName.textContent = productObject.itemName;
 
@@ -31,7 +31,7 @@ export class ViewProducts {
         const priceBlockDiv = document.createElement("div");
         priceBlockDiv.classList = "product-item__content_price-block";
 
-        const priceElement = document.createElement("h3");
+        const priceElement = document.createElement("p");
         priceElement.classList = "product-item__content_price";
         priceElement.textContent = `$${productObject.itemPrice}`;
 
@@ -103,7 +103,7 @@ export class ViewProducts {
         const cardSummary = document.createElement("div");
         cardSummary.classList = "product-card__summary";
 
-        const productName = document.createElement("h1");
+        const productName = document.createElement("h2");
         productName.classList = "product-card__product-name";
         productName.textContent = productObject.itemName;
 
@@ -111,7 +111,7 @@ export class ViewProducts {
         partNumberSupport.classList = "product-card__support-txt";
         partNumberSupport.textContent = "Part Number: ";
 
-        const partNumber = document.createElement("h3");
+        const partNumber = document.createElement("p");
         partNumber.classList = "product-card__part-number";
         partNumber.textContent = productObject.itemPN;
 
@@ -119,7 +119,7 @@ export class ViewProducts {
         priceElementSupport.classList = "product-card__support-txt";
         priceElementSupport.textContent = "Price Per Unit: ";
 
-        const priceElement = document.createElement("h3");
+        const priceElement = document.createElement("p");
         priceElement.classList = "product-card__product-price";
         priceElement.textContent = `${productObject.itemCurrency} ${productObject.itemPrice}`;
 
@@ -127,7 +127,7 @@ export class ViewProducts {
         partConditionSupport.classList = "product-card__support-txt";
         partConditionSupport.textContent = "Condition: ";
 
-        const partCondition = document.createElement("h3");
+        const partCondition = document.createElement("p");
         partCondition.classList = "product-card__condition";
         partCondition.textContent = productObject.itemCondition;
 
@@ -135,7 +135,7 @@ export class ViewProducts {
         partCertificationSupport.classList = "product-card__support-txt";
         partCertificationSupport.textContent = "Certification: ";
 
-        const partCertification = document.createElement("h3");
+        const partCertification = document.createElement("p");
         partCertification.classList = "product-card__certification";
         partCertification.textContent = productObject.itemCertification;
 
@@ -143,7 +143,7 @@ export class ViewProducts {
         partAvailabilitySupport.classList = "product-card__support-txt";
         partAvailabilitySupport.textContent = "Availability: ";
 
-        const partAvailability = document.createElement("h3");
+        const partAvailability = document.createElement("p");
         partAvailability.classList = "product-card__availability";
         partAvailability.textContent = productObject.itemLeadTime;
 

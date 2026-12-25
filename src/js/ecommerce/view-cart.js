@@ -6,11 +6,16 @@ export class ViewCart {
     }
 
     // Right Container - Create Cart Title
+    // Returns a block; the photos and buttons are added below its heading
     createCartSummaryTitle = () => {
+        const block = document.createElement("div");
+        block.classList = "cart-links-title";
+
         const title = document.createElement("h2");
-        title.classList = "cart-links-title";
         title.innerText = "Cart";
-        return title;
+
+        block.appendChild(title);
+        return block;
     };
 
     // Right Container - Create Cart Item Button
@@ -187,7 +192,7 @@ export class ViewCart {
         const cardNameWrapper = document.createElement("div");
         cardNameWrapper.classList = "cart-item__element-wrapper";
 
-        const productName = document.createElement("h1");
+        const productName = document.createElement("h3");
         productName.classList = "cart-item__product-name";
         productName.textContent = productObject.itemName;
 
@@ -198,7 +203,7 @@ export class ViewCart {
         partNumberSupport.classList = "cart-item__support-txt";
         partNumberSupport.textContent = "Part Number: ";
 
-        const partNumber = document.createElement("h3");
+        const partNumber = document.createElement("p");
         partNumber.classList = "cart-item__part-number";
         partNumber.textContent = productObject.itemPN;
 
@@ -209,7 +214,7 @@ export class ViewCart {
         partConditionSupport.classList = "cart-item__support-txt";
         partConditionSupport.textContent = "Condition: ";
 
-        const partCondition = document.createElement("h3");
+        const partCondition = document.createElement("p");
         partCondition.classList = "cart-item__condition";
         partCondition.textContent = productObject.itemCondition;
 
@@ -220,7 +225,7 @@ export class ViewCart {
         partCertificationSupport.classList = "cart-item__support-txt";
         partCertificationSupport.textContent = "Certification: ";
 
-        const partCertification = document.createElement("h3");
+        const partCertification = document.createElement("p");
         partCertification.classList = "cart-item__certification";
         partCertification.textContent = productObject.itemCertification;
 
@@ -231,14 +236,14 @@ export class ViewCart {
         partAvailabilitySupport.classList = "cart-item__support-txt";
         partAvailabilitySupport.textContent = "Availability: ";
 
-        const partAvailability = document.createElement("h3");
+        const partAvailability = document.createElement("p");
         partAvailability.classList = "cart-item__availability";
         partAvailability.textContent = productObject.itemLeadTime;
 
         const priceElementWrapper = document.createElement("div");
         priceElementWrapper.classList = "cart-item__price-qty";
 
-        const priceElement = document.createElement("h3");
+        const priceElement = document.createElement("p");
         priceElement.classList = "cart-item__product-price";
         priceElement.setAttribute("data-price-qty-id", productObject.itemId);
         priceElement.innerText = `${productObject.itemCurrency} ${productObject.itemPrice} x ${qtyInCart}`;

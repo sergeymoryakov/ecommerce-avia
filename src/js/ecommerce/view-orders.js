@@ -4,11 +4,16 @@ export class ViewOrders {
     }
 
     // Right Container - Create Orders History Title
+    // Returns a block; the order buttons are added below its heading
     createOrdersHistoryTitle = () => {
+        const block = document.createElement("div");
+        block.classList = "order-list-title";
+
         const title = document.createElement("h2");
-        title.classList = "order-list-title";
         title.innerText = "Orders History";
-        return title;
+
+        block.appendChild(title);
+        return block;
     };
 
     // Right Container - Render Order Links
@@ -40,7 +45,7 @@ export class ViewOrders {
         const orderSummary = document.createElement("div");
         orderSummary.classList = "order-summary";
 
-        const title = document.createElement("h3");
+        const title = document.createElement("h2");
         title.classList = "order-summary-title";
         title.innerText = "Order Summary";
 
@@ -144,7 +149,7 @@ export class ViewOrders {
         const addressWrapper = document.createElement("div");
         addressWrapper.classList = "address-wrapper";
 
-        const title = document.createElement("h3");
+        const title = document.createElement("h2");
         title.classList = "address-title";
         title.innerText = "Bill to Address";
 
@@ -188,7 +193,7 @@ export class ViewOrders {
         const paymentMethodWrapper = document.createElement("div");
         paymentMethodWrapper.classList = "payment-method-wrapper";
 
-        const title = document.createElement("h3");
+        const title = document.createElement("h2");
         title.classList = "payment-method-title";
         title.innerText = "Payment Method";
 
@@ -213,7 +218,7 @@ export class ViewOrders {
         const checkOutCartWrapper = document.createElement("div");
         checkOutCartWrapper.classList = "checkout-cart-wrapper";
 
-        const title = document.createElement("h3");
+        const title = document.createElement("h2");
         title.classList = "checkout-cart-title";
         title.innerText = "Cart";
 

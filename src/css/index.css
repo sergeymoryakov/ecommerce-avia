@@ -13,6 +13,7 @@
     --clr-background: #ededed;
     --clr-white: #ffffff;
     --clr-green: #12805d;
+    --header-height: 3rem;
     --footer-height: 2.5rem;
 }
 
@@ -28,12 +29,27 @@ html {
     }
 }
 
+.shop-header {
+    margin: 0 auto;
+    padding: 0 1rem;
+    max-width: 1400px;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    color: var(--clr-dark);
+}
+
+.shop-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
 /* MAIN CONTAINER SETTINGS */
 .master-container {
     margin: 0 auto;
     padding: 1em 0;
     max-width: 1400px;
-    height: calc(100svh - var(--footer-height));
+    height: calc(100svh - var(--header-height) - var(--footer-height));
     background-color: #ededed;
     color: var(--clr-dark);
     display: flex;
