@@ -137,10 +137,12 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
   - Seen for 4.4: on a phone the cart screen has an empty gap above "Cart" when there are few items (old layout, `column-reverse`). Optional: a "Skip to cart" link (from the product list, keyboard users pass all 35 products first).
 - [x] **4.4** Mobile check of every screen (product list, card, cart, checkout, order, popup, admin) at 375 px.
   - Done 2026-12-25: main find: with ~12 products in the cart the phone product list shrank to zero height (old layout). Now cart photos and order numbers are one sideways row on phones and the panel is max 60 % high. Also: gap gone, 44 px tap targets, no text below 12 px, screens open at their top, "Skip to cart" link. Fixed a 4.3 bug: after Esc, focus stayed on the hidden "Reset demo data" button. 140 automated checks passed (375 + 1280 px).
-  - Found, not fixed (old behavior, decide): (a) the payment popup always preselects "Wire transfer", not the current method; (b) on a placed order, clicking the address or payment block opens the update popup, and clicking the cart block opens the cart.
-- [ ] **4.5** Docs: rewrite `README.md` (what, how to run, live link, "learning project" note, screenshot); one license (MIT or ISC: Sergey decides); update `ARCHITECTURE.md` and `CLAUDE.md` to the new structure.
-- [ ] **4.6** `.gitignore`: add secret-type patterns (`.env*`, `*.pem`, `*.key`, `*.p12`, `id_rsa*`, `credentials*`, `secrets*`, `*token*`); none are listed today.
+  - Found and fixed the same day (old bugs): (a) the payment popup always preselects "Wire transfer", not the current method; (b) on a placed order, clicking the address or payment block opens the update popup, and clicking the cart block opens the cart.
+- [x] **4.5** Docs: rewrite `README.md` (what, how to run, live link, "learning project" note, screenshot); one license (MIT or ISC: Sergey decides); update `ARCHITECTURE.md` and `CLAUDE.md` to the new structure.
+  - Done 2026-12-25: README rewritten with 2 screenshots (`screenshots/`), `ARCHITECTURE.md` rewritten (old one: `git show 14abc4d8:ARCHITECTURE.md`), `CLAUDE.md` updated. License: MIT in both places already.
+- [x] **4.6** `.gitignore`: add secret-type patterns (`.env*`, `*.pem`, `*.key`, `*.p12`, `id_rsa*`, `credentials*`, `secrets*`, `*token*`); none are listed today.
 - [ ] **Tests:** full click-through with keyboard only; full click-through at 375 px and 1280 px; console clean; `npm run build` size report (expect ≈ 1.5 MB incl. photos, vs 472 MB `/docs` today).
+  - Claude's part done 2026-12-25: 152 automated checks passed (order by keyboard only, click-through at 375 + 1280 px, 0 axe-core issues, no console errors); built site 1.3 MB; `npm audit` 0. Open: Sergey's final click-through.
 
 ## Stage 5: Publish (Session D)
 
@@ -172,3 +174,4 @@ Done slowly with explanation: compare the two repos file by file first (Claude s
 - 2026-12-25 (night): Session D started: 4.1 done, 4.2 done except deleting `spinner.css`. Local commits, not pushed. Next: 4.3 (accessibility).
 - 2026-12-25 (night, later): 4.2 + 4.3 done (local commits, not pushed). Next: Sergey tries the keyboard, then 4.4 (mobile check).
 - 2026-12-25 (night, later): 4.4 done (local commits, not pushed). Next: Sergey tries it on phone width, decides on the 2 small bugs under 4.4, then 4.5 (docs) + 4.6 (`.gitignore`).
+- 2026-12-25 (night, later): 2 old bugs fixed (payment preselection, clicks on placed orders), 4.5 + 4.6 done (local commits, not pushed). Next: Sergey's final test, push as backup, then stage 5 (publish).
