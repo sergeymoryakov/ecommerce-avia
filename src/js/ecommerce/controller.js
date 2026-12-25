@@ -193,14 +193,6 @@ export class Controller {
         );
     };
 
-    getImageByProductId = (productId) => {
-        const productObject = dataBase.productItems.filter(
-            (product) => product.itemId === productId
-        );
-
-        return productObject[0].itemImg;
-    };
-
     getPriceByProductId = (productItems, productId) => {
         const productById = productItems.filter(
             (product) => product.itemId === productId
@@ -382,7 +374,7 @@ export class Controller {
         checkOutCartWrapper.appendChild(cartItems);
 
         checkOutCartWrapper.appendChild(
-            this.viewOrders.createUpdateButtonBlock()
+            this.viewOrders.createUpdateButtonBlock("Update cart")
         );
 
         checkOutWrapper.appendChild(checkOutCartWrapper);

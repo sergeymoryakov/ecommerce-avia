@@ -15,6 +15,7 @@ export class ViewProducts {
         const image = document.createElement("img");
         image.classList = "product-item__img";
         image.src = this.controller.getUrlByNameLocal(productObject.itemImg);
+        image.alt = productObject.itemName;
 
         const contentDiv = document.createElement("div");
         contentDiv.classList = "product-item__content";
@@ -37,11 +38,12 @@ export class ViewProducts {
         const priceBtn = document.createElement("button");
         priceBtn.classList = "product-item__content_price-btn";
         priceBtn.id = `product-btn_${productObject.itemId}`;
+        priceBtn.ariaLabel = `Add ${productObject.itemName} to cart`;
 
         const priceBtnImg = document.createElement("img");
         priceBtnImg.classList = "product-item__content_price-btn-img";
         priceBtnImg.src = iconCart;
-        priceBtnImg.alt = "Select";
+        priceBtnImg.alt = "";
 
         // Append elemens to respective parents
         priceBtn.appendChild(priceBtnImg);
@@ -93,6 +95,7 @@ export class ViewProducts {
         const image = document.createElement("img");
         image.classList = "product-card__img";
         image.src = this.controller.getUrlByNameLocal(productObject.itemImg);
+        image.alt = productObject.itemName;
 
         const cardSummaryWrapper = document.createElement("div");
         cardSummaryWrapper.classList = "product-card__summary-wrapper";
@@ -150,7 +153,7 @@ export class ViewProducts {
 
         const addToCartBtnImg = document.createElement("img");
         addToCartBtnImg.src = iconAddOrder;
-        addToCartBtnImg.alt = "Select";
+        addToCartBtnImg.alt = "";
 
         const textSpan = document.createElement("span");
         textSpan.innerText = " Add to Cart";

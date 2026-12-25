@@ -86,6 +86,7 @@ export class ViewPopup {
             const input = document.createElement("input");
             input.setAttribute("type", field.type);
             input.setAttribute("name", field.name);
+            input.setAttribute("id", field.name); // links the label to the input
             input.setAttribute("placeholder", field.placeholder);
 
             // Append the label and input to the item wrapper

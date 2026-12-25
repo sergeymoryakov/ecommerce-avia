@@ -14,11 +14,12 @@ export class ViewCart {
     };
 
     // Right Container - Create Cart Item Button
-    createCartItemButton = (imageURL, productId) => {
+    createCartItemButton = (imageURL, productId, productName) => {
         const button = document.createElement("button");
         button.classList = "cart-link-btn";
         button.id = `cart-link-btn_${productId}`;
         button.style = `background-image: url(${imageURL});`;
+        button.ariaLabel = `Show ${productName}`;
         return button;
     };
 
@@ -36,16 +37,15 @@ export class ViewCart {
         } else {
             // Right Container - Render Cart Icons
             for (const productObject of sessionIdCart) {
-                const productImage = this.controller.getImageByProductId(
-                    productObject.itemId
-                );
+                const { itemImg, itemName } =
+                    this.controller.getProductObjectById(productObject.itemId);
 
-                const imageURL =
-                    this.controller.getUrlByNameLocal(productImage);
+                const imageURL = this.controller.getUrlByNameLocal(itemImg);
 
                 const cartItem = this.createCartItemButton(
                     imageURL,
-                    productObject.itemId
+                    productObject.itemId,
+                    itemName
                 );
                 wrapper.appendChild(cartItem);
             }
@@ -64,7 +64,7 @@ export class ViewCart {
 
         const image = document.createElement("img");
         image.src = iconOrder;
-        image.alt = "Select";
+        image.alt = "";
 
         const textSpan = document.createElement("span");
         textSpan.innerText = " Cart";
@@ -87,7 +87,7 @@ export class ViewCart {
 
         const image = document.createElement("img");
         image.src = iconOrder;
-        image.alt = "Checkout";
+        image.alt = "";
 
         const textSpan = document.createElement("span");
         textSpan.innerText = " Checkout";
@@ -176,6 +176,7 @@ export class ViewCart {
         const image = document.createElement("img");
         image.classList = "cart-item__img";
         image.src = this.controller.getUrlByNameLocal(productObject.itemImg);
+        image.alt = productObject.itemName;
 
         const cardSummaryWrapper = document.createElement("div");
         cardSummaryWrapper.classList = "cart-item__summary-wrapper";
@@ -249,6 +250,7 @@ export class ViewCart {
         const qtyModifierDeductBtn = document.createElement("button");
         qtyModifierDeductBtn.classList = "cart-element__qty-mod_deduct-btn";
         qtyModifierDeductBtn.innerText = " - ";
+        qtyModifierDeductBtn.ariaLabel = `Remove one ${productObject.itemName}`;
         qtyModifierDeductBtn.id = `qty-deduct-btn_${productObject.itemId}`;
 
         const qtyModifierIndicator = document.createElement("p");
@@ -259,6 +261,7 @@ export class ViewCart {
         const qtyModifierAddBtn = document.createElement("button");
         qtyModifierAddBtn.classList = "cart-element__qty-mod_add-btn";
         qtyModifierAddBtn.innerText = " + ";
+        qtyModifierAddBtn.ariaLabel = `Add one ${productObject.itemName}`;
         qtyModifierAddBtn.id = `qty-add-btn_${productObject.itemId}`;
 
         // Assembly HTML code:

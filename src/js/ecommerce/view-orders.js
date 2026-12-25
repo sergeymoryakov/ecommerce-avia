@@ -25,6 +25,7 @@ export class ViewOrders {
             orderBtn.classList = "order-number-btn";
             orderBtn.id = `order_${order.orderId}`;
             orderBtn.innerText = order.orderId;
+            orderBtn.ariaLabel = `Order ${order.orderId}`;
 
             ordersWrapper.appendChild(orderBtn);
         }
@@ -170,7 +171,9 @@ export class ViewOrders {
         addressWrapper.appendChild(userEmail);
 
         if (updateButton) {
-            addressWrapper.appendChild(this.createUpdateButtonBlock());
+            addressWrapper.appendChild(
+                this.createUpdateButtonBlock("Update bill to address")
+            );
         }
 
         return addressWrapper;
@@ -197,7 +200,9 @@ export class ViewOrders {
         paymentMethodWrapper.appendChild(paymentMethod);
 
         if (updateButton) {
-            paymentMethodWrapper.appendChild(this.createUpdateButtonBlock());
+            paymentMethodWrapper.appendChild(
+                this.createUpdateButtonBlock("Update payment method")
+            );
         }
 
         return paymentMethodWrapper;
@@ -218,13 +223,15 @@ export class ViewOrders {
     };
 
     // Left Container - Create UpdateButtonBlock
-    createUpdateButtonBlock = () => {
+    // "label" tells screen readers what this "Update" button changes
+    createUpdateButtonBlock = (label) => {
         const wrapper = document.createElement("div");
         wrapper.classList = "update-btn-wrapper";
 
         const button = document.createElement("button");
         button.classList = "update-btn";
         button.innerText = "Update";
+        button.ariaLabel = label;
 
         wrapper.appendChild(button);
 
