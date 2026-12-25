@@ -4,10 +4,6 @@ import { ViewOrders } from "./view-orders.js";
 import { ViewPopup } from "./view-popup.js";
 import * as store from "../common/store.js";
 import { getImageUrl } from "../common/images.js";
-import { ModelProducts } from "./model-products.js";
-import { ModelCart } from "./model-cart.js";
-import { ModelOrders } from "./model-orders.js";
-import { ModelUser } from "./model-user.js";
 
 import {
     paymentMethods,
@@ -93,10 +89,6 @@ export class Controller {
         this.viewCart = new ViewCart(this);
         this.viewOrders = new ViewOrders(this);
         this.viewPopup = new ViewPopup();
-        this.modelProducts = new ModelProducts();
-        this.modelCart = new ModelCart(this);
-        this.modelOrders = new ModelOrders();
-        this.modelUser = new ModelUser();
 
         this.bodyNode = document.querySelector("body");
         this.containerLeftNode = document.getElementById("containerLeft");
@@ -112,10 +104,6 @@ export class Controller {
         this.viewCart.checkModuleLinkage();
         this.viewOrders.checkModuleLinkage();
         this.viewPopup.checkModuleLinkage();
-        this.modelProducts.checkModuleLinkage();
-        this.modelCart.checkModuleLinkage();
-        this.modelOrders.checkModuleLinkage();
-        this.modelUser.checkModuleLinkage();
 
         // Load data (JSON defaults + this browser's changes) into local dataBase{}
         this.getUpdateLocalDataBase();
@@ -209,23 +197,10 @@ export class Controller {
         };
     };
 
-    deleteObjectFromArrayByDocId = (arrayData, docId) => {
-        const index = arrayData.filter((object) => object.docId === docId);
-
-        if (index !== -1) {
-            arrayData.splice(index, 1);
-            console.log("Deleted element/document with docId = ", docId);
-        } else {
-            console.log("Not found element/document with docId = ", docId);
-        }
-        return arrayData;
-    };
-
     // Assign to sessionIdCustomer an object/document associated with sesstionIdUser (by userId)
     getSessionIdCustomerData = () => {
-        sessionIdCustomer = this.modelUser.getSessionIdCustomerByCustomerId(
-            sessionIdUser.custId,
-            dataBase.customersData
+        sessionIdCustomer = dataBase.customersData.find(
+            (customer) => customer.custId === sessionIdUser.custId
         );
         return sessionIdCustomer;
     };
