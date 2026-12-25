@@ -1,1 +1,44 @@
-<!DOCTYPE html><html lang="en"><head><script nomodule defer src="admin.04a53a14.js"></script><script type="module" src="admin.2d596c43.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Panel</title><link rel="icon" href="favicon_AM_gold.b83b0494.png" type="image/x-icon"><link rel="stylesheet" href="index.4e8a62d7.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="index.1ef056c8.css"></head><body> <div class="admin-container"> <div class="nav-bar"> <a class="admin-btn" href="index.html">Back to Index</a> <button class="admin-btn" id="getServerBtn"> Display Firestore Tables </button> <button class="admin-btn" id="getLocalBtn"> Display Backup & Firestore Tables </button> <button class="admin-btn" id="parseIntBtn"> Pricing Data to Integers </button> <button class="admin-btn" id="testBtn"> Display Firestore to Console </button> <button class="admin-btn" id="backupBtn"> Backup to JSON File </button> </div> <div class="nav-collections" id="containerRight"></div> <div class="tables-collections" id="containerLeft"></div> </div> <script type="module" src="admin.d58634b4.js"></script><script src="admin.15a92778.js" nomodule defer></script> </body></html>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Admin (demo) | Aviation Marketplace</title>
+        <link
+            rel="icon"
+            href="./assets/favicon_AM_gold-oRtaNP1L.png"
+            type="image/png"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+      <script type="module" crossorigin src="./assets/admin-Cgp-40rc.js"></script>
+      <link rel="modulepreload" crossorigin href="./assets/store-DqnLz2a0.js">
+      <link rel="stylesheet" crossorigin href="./assets/store-BJ3y8FkV.css">
+    </head>
+    <body>
+        <main class="admin-container">
+            <div class="nav-bar">
+                <a class="admin-btn" href="./index.html">Back to shop</a>
+            </div>
+            <h1 class="db-section__title">Products</h1>
+            <p class="admin-note">
+                Demo product editor. Changes are saved only in this browser.
+                Press Save in a row to keep your edits in that row.
+            </p>
+            <div class="admin-tools">
+                <button class="admin-btn" type="button" id="exportBtn">
+                    Export products.json
+                </button>
+                <button class="admin-btn" type="button" id="resetProductsBtn">
+                    Reset to default data
+                </button>
+            </div>
+            <p class="admin-status" id="adminStatus" role="status"></p>
+            <div class="db-section" id="productTable"></div>
+        </main>
+    </body>
+</html>

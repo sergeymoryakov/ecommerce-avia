@@ -6,9 +6,9 @@ export default defineConfig({
     // Relative links, so the site works under /ecommerce-avia/ on GitHub Pages
     base: "./",
     build: {
-        // Stage 1-4: build to dist/ so the live site in /docs is untouched.
-        // Stage 5: switch to "docs".
-        outDir: "dist",
+        // GitHub Pages serves /docs of the main branch.
+        // The folder is emptied on every build, so old files don't pile up.
+        outDir: "docs",
         emptyOutDir: true,
         rolldownOptions: {
             input: {
